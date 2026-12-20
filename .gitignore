@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.streamlit/
+evidence/ml_test_evidence_rerun.json
+*.log
+!evidence/tests/unittest_2026-12-20.log
+.DS_Store

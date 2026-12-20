@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-20",
+  "purpose": "Current post-iteration release evidence; historical 14.11 manifest remains unchanged",
+  "files": {
+    "app.py": "8ff5d4ff137bc94281f6ac96a4db3aa2a66188fde5afc931e9141212a0884ac1",
+    "core.py": "9ca721f0589f36239274b287d58995f694a5b4f431ddc7f1f335537064ab7463",
+    "sentiment_model.joblib": "f0df10ea16ed71f92edd61dc629ee092f475ad25aa0af6e50b3c855690f0d511",
+    "requirements.txt": "023515102d218e46611f8c582c2e04a031530fda1d46ebe26df58e11aa752e7e",
+    "scripts/ml_common.py": "016c0d46467ac9c71b1fc6c5e12101886a1c6d9b1bbe4e77eb265dbda74d3296",
+    "scripts/train_improved_model.py": "4291b8af50f49c35bf68690a7c8ad9499da3e8f1f4acfd32c4adddb9c376b293",
+    "scripts/run_validation_experiments.py": "4e2efd0b5a3d77069d0e0dffac96caa2e35a09cfa40311e0b90f98a2f9cd5efd",
+    "scripts/evaluate_ml.py": "c3f6b4cc878ea75f9889c6a294ea4e2e3330a038782e362707fc069328736655"
+  },
+  "dataset_sha256": "3d743c59ec330b63e1c72b956cb73749464c82c0a80d4a63289a3046cc775201",
+  "selected_experiment": "P3-WC4",
+  "unittest_log_sha256": "11005c385efc3de5fe10a51c340a836f641c6f551b019bb65c39879b4a214d4f"
+}

@@ -1,0 +1,156 @@
+{
+  "date": "2026-12-20T14:32:38.828538+00:00",
+  "method": "Trained on train only. P3-WC4 was selected by validation Macro-F1 among variants with Recall negative >= 0.85; optional test evaluation is repeated.",
+  "selected_experiment": "P3-WC4",
+  "selection_rule": "max validation Macro-F1 among model variants with Recall negative >= 0.85",
+  "config": {
+    "features": "FeatureUnion(word TF-IDF 20000 (1,2), char_wb TF-IDF 20000 (3,5))",
+    "classifier": "LogisticRegression(max_iter=1000, C=1.0, class_weight={negative:1, neutral:4, positive:1})"
+  },
+  "split": {
+    "train": 71311,
+    "validation": 15281,
+    "test": 15281,
+    "seed": 42
+  },
+  "overlaps_text_key": {
+    "train_val": 0,
+    "train_test": 0,
+    "val_test": 0
+  },
+  "validation": {
+    "macro_f1": 0.6262028236547439,
+    "recall_negative": 0.89956420391203,
+    "precision_negative": 0.8759498667719333,
+    "recall_neutral": 0.19541375872382852,
+    "f1_neutral": 0.18022988505747126,
+    "recall_positive": 0.7708002720471548,
+    "confusion_matrix": [
+      [
+        8876,
+        628,
+        363
+      ],
+      [
+        594,
+        196,
+        213
+      ],
+      [
+        663,
+        348,
+        3400
+      ]
+    ],
+    "classification_report": {
+      "negative": {
+        "precision": 0.8759498667719333,
+        "recall": 0.89956420391203,
+        "f1-score": 0.8876,
+        "support": 9867.0
+      },
+      "neutral": {
+        "precision": 0.16723549488054607,
+        "recall": 0.19541375872382852,
+        "f1-score": 0.18022988505747126,
+        "support": 1003.0
+      },
+      "positive": {
+        "precision": 0.8551307847082495,
+        "recall": 0.7708002720471548,
+        "f1-score": 0.8107785859067604,
+        "support": 4411.0
+      },
+      "accuracy": 0.8161769517701721,
+      "macro avg": {
+        "precision": 0.6327720487869096,
+        "recall": 0.6219260782276711,
+        "f1-score": 0.6262028236547439,
+        "support": 15281.0
+      },
+      "weighted avg": {
+        "precision": 0.8234223171357857,
+        "recall": 0.8161769517701721,
+        "f1-score": 0.818995099610455,
+        "support": 15281.0
+      }
+    }
+  },
+  "train_seconds": 27.46,
+  "model_sha256": "f0df10ea16ed71f92edd61dc629ee092f475ad25aa0af6e50b3c855690f0d511",
+  "dataset_sha256": "3d743c59ec330b63e1c72b956cb73749464c82c0a80d4a63289a3046cc775201",
+  "python": "3.11.2 (main, Apr  8 2026, 01:58:00) [GCC 12.2.0]",
+  "sklearn": "1.8.0",
+  "pandas": "2.2.3",
+  "numpy": "2.3.5",
+  "joblib": "1.5.3",
+  "limitation": "Selection uses validation only. The test split was already used for baseline reporting and exploratory development checks; this is a repeated evaluation, not a new independent sample. No test-based parameter selection is performed by this script.",
+  "test": {
+    "macro_f1": 0.62851777962501,
+    "recall_negative": 0.898652072565116,
+    "precision_negative": 0.8765322261763543,
+    "recall_neutral": 0.1984047856430708,
+    "f1_neutral": 0.18451553082985628,
+    "recall_positive": 0.7766946270686919,
+    "confusion_matrix": [
+      [
+        8867,
+        616,
+        384
+      ],
+      [
+        603,
+        199,
+        201
+      ],
+      [
+        646,
+        339,
+        3426
+      ]
+    ],
+    "classification_report": {
+      "negative": {
+        "precision": 0.8765322261763543,
+        "recall": 0.898652072565116,
+        "f1-score": 0.8874543361857579,
+        "support": 9867.0
+      },
+      "neutral": {
+        "precision": 0.17244367417677642,
+        "recall": 0.1984047856430708,
+        "f1-score": 0.18451553082985628,
+        "support": 1003.0
+      },
+      "positive": {
+        "precision": 0.8541510845175767,
+        "recall": 0.7766946270686919,
+        "f1-score": 0.8135834718594158,
+        "support": 4411.0
+      },
+      "accuracy": 0.817485766638309,
+      "macro avg": {
+        "precision": 0.6343756616235692,
+        "recall": 0.6245838284256262,
+        "f1-score": 0.62851777962501,
+        "support": 15281.0
+      },
+      "weighted avg": {
+        "precision": 0.8238573990372635,
+        "recall": 0.817485766638309,
+        "f1-score": 0.8199919970511813,
+        "support": 15281.0
+      }
+    }
+  },
+  "TP_negative": 8867,
+  "FN_negative": 1000,
+  "negative_support": 9867,
+  "test_text_keys_sha256": "5504a0863725d39c3af6c835a0af303032ee7b690a7698e2fcbf779afbd984bc",
+  "gap_to_target": {
+    "macro_f1": -0.1715,
+    "recall_negative_margin": 0.0487,
+    "target_macro_f1_reached": false,
+    "target_recall_negative_reached": true
+  }
+}

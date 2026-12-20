@@ -12,7 +12,7 @@ Windows PowerShell:
 
 ```powershell
 py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt -r requirements-backend-verified.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m streamlit run app.py
 ```
 
@@ -20,7 +20,7 @@ macOS / Linux:
 
 ```bash
 python3.12 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt -r requirements-backend-verified.txt
+.venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python -m streamlit run app.py
 ```
 
@@ -44,8 +44,8 @@ macOS / Linux:
 .venv/bin/python scripts/evaluate_ml.py
 ```
 
-Ожидается 20 успешных автотестов. ML-команда использует сохранённую модель и локальный датасет, не обучает заново и создаёт `evidence/ml_test_evidence_rerun.json`. Для повторения обучения установите также requirements-ml.txt и откройте baseline.ipynb. Это отдельный сценарий, который не нужен для демонстрации.
+Ожидается 20 успешных автотестов. ML-команда использует сохранённую модель и локальный датасет, не обучает заново и создаёт `evidence/ml_test_evidence_rerun.json`. Для повторения обучения текущей модели запустите `python scripts/train_improved_model.py --evaluate-test`; для воспроизведения validation-экспериментов — `python scripts/run_validation_experiments.py`. Исходные эксперименты описаны в `baseline.ipynb`. Эти сценарии не нужны для демонстрации.
 
 ## Завершение и ошибки
 
-Ctrl+C останавливает локальный сервер. Если библиотека не найдена, повторите установку через Python созданного окружения. Если модель не найдена, восстановите sentiment_model.joblib из репозитория. CSV должен содержать text либо content, UTF-8 и запятые. Полная диагностика: [Runbook](docs/08_Runbook.md).
+Ctrl+C останавливает локальный сервер. Если библиотека не найдена, повторите установку через Python созданного окружения. Если модель не найдена, восстановите sentiment_model.joblib из репозитория. CSV должен содержать text либо content, UTF-8 и запятые. Полная диагностика: [Runbook](docs/05_Guides/Runbook.pdf).

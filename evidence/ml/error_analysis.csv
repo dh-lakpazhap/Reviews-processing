@@ -1,0 +1,62 @@
+content,score,sentiment,pred,correct,error_category,len_chars
+Apps selalu crush.login pun tak boleh,1,negative,negative,True,correct,37
+Unlimited data with fup is stupid,1,negative,negative,True,correct,33
+"Poor connection,the worst part is you delete 1gb free all day.please fix the connection.",1,negative,negative,True,correct,88
+"Hopeless in some places..I think im wasting my money every month paying 
+rm99 for useless line...😡",2,negative,negative,True,correct,98
+worst telco ever...guys please use another telco!!!U mobile suck!!!!!!,1,negative,negative,True,correct,70
+previous version was much better,1,negative,negative,True,correct,32
+Why i can't lock in the app??,2,negative,negative,True,correct,29
+"Pertama kali pakai sim Maxis ni , line ok sangat , laju ... Tapi entah kenapa semenjak 2 menjak nii line Maxis lah paling buruk🥴....",1,negative,negative,True,correct,132
+Line mcm taikkk.. Makin lama makin lembab..,1,negative,negative,True,correct,43
+why suddenly cant view mydigi rewards? already updated latest version v7.1.0.,2,negative,negative,True,correct,77
+medium good,1,negative,positive,False,negative->positive (short negative),11
+bodobbghhh,1,negative,positive,False,negative->positive (short negative),10
+Did the job,1,negative,positive,False,negative->positive (short negative),11
+Is this app easy to use,2,negative,positive,False,negative->positive (short negative),23
+Signal no good,1,negative,positive,False,negative->positive (short negative),14
+BEST S AHFAT AUNT Ly,2,negative,positive,False,negative->positive (short negative),20
+Worest,2,negative,positive,False,negative->positive (short negative),6
+বিজ্ঞাপন আর বিজ্ঞাপন 👊😡,1,negative,positive,False,negative->positive (short negative),23
+E灬,2,negative,positive,False,negative->positive (short negative),2
+because reward became expensive 🔥😑😑😑😤😤😤,1,negative,positive,False,negative->positive (short negative),39
+I could have give 5/5 stars if the connection was good but sadly after i upgraded to Gx38 plan it becomes slower and slower which was supposed to way more faster than the old Gx30. Hopefully you can work on this. Thank you,3,neutral,neutral,True,correct,222
+easy to use and convenient.showing me my balance usage..but annoying sometime cause you need to updated it every 2 week or else the app cant be open,3,neutral,neutral,True,correct,148
+this app is so good but sometimes it keeps loading when i want to check.,3,neutral,neutral,True,correct,72
+Please improve coverage.. In my place certain area only have signal LTE..,3,neutral,neutral,True,correct,73
+It was great to have this kind of app that make all of us easy to do the things but why why you remove the 10gb rm5 option in it. So sad. Now its gone.,3,neutral,neutral,True,correct,151
+sometimes network gone,3,neutral,neutral,True,correct,22
+"Dear celcom, i like your app. It really easy to use. The interface is good. Its a good app overall but can you please stop the ""oh oh no intrrnet detected"" pop up. If it only one maybe its okay but dont put it 4 simultaneously. It super annoying because you have to click on ""close"" 4 times. Or worse you accidentally click on setting and it bring you to phone setting. Please fix this",3,neutral,neutral,True,correct,385
+"overall ok but this time the internet plan usage not appear in apps , so how i want to know the balance of usage , got sms internet plan is renewal but not appear , already inform celcom and still same , tq",3,neutral,neutral,True,correct,206
+Ok but data plan too expensive..,3,neutral,neutral,True,correct,32
+"I like this app's, I like how easy and simple it is, But,There's only one think,just one think That,You forcing us to update it. It's not that bad but, My phone storage is running out, Other than that, It was okay. Thank you for making this app though. If you fix? Or at least change it (to not keep updating).. I'll give you five star",3,neutral,neutral,True,correct,335
+♥gooood,3,neutral,positive,False,neutral->positive (short/ambiguous),7
+Celcom paling baguss,3,neutral,positive,False,neutral->positive (short/ambiguous),20
+lagged,3,neutral,positive,False,neutral->positive (short/ambiguous),6
+"too many updates in short period of time, not to mention data is very slow and sometimes doesn't even load a page. it should be 4G in my area but the coverage it's like 2G. 😔",3,neutral,negative,False,neutral->negative (mixed/question with complaint),174
+"So far was satisfied the package and the internet speeds, hope can improve the coverage and the rate is reasonable. So that all customers will appreciate the service is value of money. Thank you very much.",3,neutral,positive,False,neutral->positive (short/ambiguous),205
+coverage not good yet,3,neutral,positive,False,neutral->positive (short/ambiguous),21
+Tolong perbanyakan channel pembayaran spt maybank online. X suke nk gune kad debit. Takut data terdedah..hahaha,3,neutral,positive,False,neutral->positive (short/ambiguous),111
+"Banyak tempat,line slow.boleh upgrade lagi Tak.",3,neutral,negative,False,neutral->negative (mixed/question with complaint),47
+"Kenapa i tak boleh guna data weekend ni ?ouh please i bergantung kepada data weekend ni je,i hope dat u will understand me",3,neutral,negative,False,neutral->negative (mixed/question with complaint),122
+"Since it update,always need to login everytime..pls fix it",3,neutral,negative,False,neutral->negative (mixed/question with complaint),58
+easy to us its..,5,positive,positive,True,correct,16
+Easy and very fast,5,positive,positive,True,correct,18
+"Easy,",5,positive,positive,True,correct,5
+Great💕,5,positive,positive,True,correct,6
+best experience ever,5,positive,positive,True,correct,20
+easy to link to online bankin,5,positive,positive,True,correct,29
+Smpah,5,positive,positive,True,correct,5
+Likes💓,5,positive,positive,True,correct,6
+5star la boss big,5,positive,positive,True,correct,17
+i love it💖,5,positive,positive,True,correct,10
+Maxis makin lama makin melampau. Lain makin lama makin teruk.Aku nk buat kerja pon tak boleh. Aku bayar kot bknnya free. Harap ada perubahan lepas ni.,5,positive,negative,False,positive->negative (long mixed with complaint),150
+BAGI LA TOPUP FREE MAXIS OI!,5,positive,negative,False,positive->negative (long mixed with complaint),28
+6mbs internet,5,positive,negative,False,positive->negative (long mixed with complaint),13
+"Please. Try updating inside the app, not via Playstore. Some app can do that so why cant this app? Updating in the background once the app is opened, should do the trick while keeping your 5 stars in Playstore. Am i right? Kind of annoying when it keep on requesting users to update. Like 4 times in a week? Gosh",4,positive,negative,False,positive->negative (long mixed with complaint),312
+Unlimited,4,positive,negative,False,positive->negative (long mixed with complaint),9
+Always with digi,5,positive,negative,False,positive->negative (long mixed with complaint),16
+The new update 3.0.46 works flawlessly. No more blank screen.,5,positive,negative,False,positive->negative (long mixed with complaint),61
+3rd time download..its more better now..,4,positive,negative,False,positive->negative (long mixed with complaint),40
+u-mobile tak salah line coverage dia okay...yg mereka kata marah line coverage slow dan siput kerana ianya bkn line telco tu...kondisi hnfn pun main peranan yg sgt besar dalam sambungan internet...kalau sim card yg power skali pon klau mcm sipot tak guna jugak! #ram telefon tu pakai lah hnfn 2gb keatas atau 1.5gb ram ke kalau ram kecik 1gb mgkin stuck sikit...gunalah samsung utk android dan iphone sahaja yg terbaik dalam dunia...sekian....aku punya cantikkk line tak ganggu pun..tq umobile,5,positive,negative,False,positive->negative (long mixed with complaint),493
+Im not having problem with these app but the internet that you promote said unlimited so i think unlimited maybe good for gaming but when i start play game it lagging and delay and i said is this unlimited? It's like 0 mb for me 😴 so please dont put unlimited if it still running slow.,4,positive,negative,False,positive->negative (long mixed with complaint),285

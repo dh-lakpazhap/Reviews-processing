@@ -19,7 +19,7 @@ def load_model(path, modified):
 
 model_path = ROOT / "sentiment_model.joblib"
 if not model_path.exists():
-    st.warning("Модель ещё не подключена. Выполните ячейку из EXPORT_MODEL.ipynb в вашем обученном baseline-ноутбуке и положите sentiment_model.joblib рядом с app.py.")
+    st.warning("Модель ещё не подключена. Восстановите sentiment_model.joblib из репозитория или обучите модель скриптом scripts/train_improved_model.py (см. baseline.ipynb).")
     st.stop()
 
 try:
