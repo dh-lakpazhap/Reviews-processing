@@ -1,0 +1,825 @@
+{
+  "date": "2026-12-20",
+  "method": "All fitting and prediction in this script use train and validation only; test is never predicted",
+  "dataset": {
+    "path": "datasets/ammarhezamahmed/malaysian-telecommunication-google-play-reviews/versions/1/Malaysian_Telecommunication_Google Play_reviews.csv",
+    "sha256": "3d743c59ec330b63e1c72b956cb73749464c82c0a80d4a63289a3046cc775201"
+  },
+  "versions": {
+    "python": "3.11.2 (main, Apr  8 2026, 01:58:00) [GCC 12.2.0]",
+    "sklearn": "1.8.0",
+    "pandas": "2.2.3",
+    "numpy": "2.3.5",
+    "joblib": "1.5.3"
+  },
+  "split": {
+    "train": 71311,
+    "validation": 15281,
+    "test": 15281,
+    "seed": 42,
+    "stratify": "sentiment"
+  },
+  "overlaps_text_key": {
+    "train_val": 0,
+    "train_test": 0,
+    "val_test": 0
+  },
+  "class_distribution_train": {
+    "negative": 46045,
+    "neutral": 4680,
+    "positive": 20586
+  },
+  "class_distribution_validation": {
+    "negative": 9867,
+    "neutral": 1003,
+    "positive": 4411
+  },
+  "class_distribution_test": {
+    "negative": 9867,
+    "neutral": 1003,
+    "positive": 4411
+  },
+  "selection_rule": "max validation Macro-F1 among deployable model variants with Recall negative >= 0.85",
+  "selected": "P3-WC4",
+  "selected_validation": {
+    "macro_f1": 0.6262028236547439,
+    "recall_negative": 0.89956420391203,
+    "recall_neutral": 0.19541375872382852
+  },
+  "target_macro_f1": 0.8,
+  "target_recall_negative": 0.85,
+  "validation_gap_to_target": {
+    "macro_f1": -0.1738,
+    "note": "The target is not reached on validation. Test results are reported separately in improved_test_evidence.json and are not used for selection."
+  },
+  "experiments": [
+    {
+      "macro_f1": 0.5761103002763415,
+      "recall_negative": 0.9448667274754231,
+      "precision_negative": 0.8540674239648223,
+      "recall_neutral": 0.01296111665004985,
+      "f1_neutral": 0.024644549763033177,
+      "recall_positive": 0.7975515756064384,
+      "confusion_matrix": [
+        [
+          9323,
+          11,
+          533
+        ],
+        [
+          728,
+          13,
+          262
+        ],
+        [
+          865,
+          28,
+          3518
+        ]
+      ],
+      "classification_report": {
+        "negative": {
+          "precision": 0.8540674239648223,
+          "recall": 0.9448667274754231,
+          "f1-score": 0.8971755761920801,
+          "support": 9867.0
+        },
+        "neutral": {
+          "precision": 0.25,
+          "recall": 0.01296111665004985,
+          "f1-score": 0.024644549763033177,
+          "support": 1003.0
+        },
+        "positive": {
+          "precision": 0.8156735450962207,
+          "recall": 0.7975515756064384,
+          "f1-score": 0.8065107748739111,
+          "support": 4411.0
+        },
+        "accuracy": 0.8411753157515869,
+        "macro avg": {
+          "precision": 0.639913656353681,
+          "recall": 0.5851264732439705,
+          "f1-score": 0.5761103002763415,
+          "support": 15281.0
+        },
+        "weighted avg": {
+          "precision": 0.8033354675531923,
+          "recall": 0.8411753157515869,
+          "f1-score": 0.8137339782519728,
+          "support": 15281.0
+        }
+      },
+      "id": "BASELINE-EXP02",
+      "name": "EXP-02: word unigrams, no class weight",
+      "config": "word unigrams; LR C=1.0; no class weight",
+      "training_seconds": 4.01,
+      "meets_recall_constraint": true,
+      "selection_eligible": true
+    },
+    {
+      "macro_f1": 0.6097894730989982,
+      "recall_negative": 0.7873720482416134,
+      "precision_negative": 0.9030570731140299,
+      "recall_neutral": 0.3220338983050847,
+      "f1_neutral": 0.19611414693381907,
+      "recall_positive": 0.7898435728859668,
+      "confusion_matrix": [
+        [
+          7769,
+          1429,
+          669
+        ],
+        [
+          446,
+          323,
+          234
+        ],
+        [
+          388,
+          539,
+          3484
+        ]
+      ],
+      "classification_report": {
+        "negative": {
+          "precision": 0.9030570731140299,
+          "recall": 0.7873720482416134,
+          "f1-score": 0.8412560909583108,
+          "support": 9867.0
+        },
+        "neutral": {
+          "precision": 0.140986468790921,
+          "recall": 0.3220338983050847,
+          "f1-score": 0.19611414693381907,
+          "support": 1003.0
+        },
+        "positive": {
+          "precision": 0.7941645771597903,
+          "recall": 0.7898435728859668,
+          "f1-score": 0.7919981814048648,
+          "support": 4411.0
+        },
+        "accuracy": 0.7575420456776389,
+        "macro avg": {
+          "precision": 0.6127360396882471,
+          "recall": 0.6330831731442217,
+          "f1-score": 0.6097894730989982,
+          "support": 15281.0
+        },
+        "weighted avg": {
+          "precision": 0.8216041828718842,
+          "recall": 0.7575420456776389,
+          "f1-score": 0.7846921220494164,
+          "support": 15281.0
+        }
+      },
+      "id": "EXP-01",
+      "name": "Word bigrams, balanced",
+      "config": "word bigrams (1,2); LR C=1.0; balanced",
+      "training_seconds": 10.7,
+      "meets_recall_constraint": false,
+      "selection_eligible": true
+    },
+    {
+      "macro_f1": 0.6036989413075259,
+      "recall_negative": 0.9361508057160232,
+      "precision_negative": 0.8590959821428571,
+      "recall_neutral": 0.07278165503489531,
+      "f1_neutral": 0.11128048780487805,
+      "recall_positive": 0.7864429834504647,
+      "confusion_matrix": [
+        [
+          9237,
+          120,
+          510
+        ],
+        [
+          689,
+          73,
+          241
+        ],
+        [
+          826,
+          116,
+          3469
+        ]
+      ],
+      "classification_report": {
+        "negative": {
+          "precision": 0.8590959821428571,
+          "recall": 0.9361508057160232,
+          "f1-score": 0.895969736650662,
+          "support": 9867.0
+        },
+        "neutral": {
+          "precision": 0.23624595469255663,
+          "recall": 0.07278165503489531,
+          "f1-score": 0.11128048780487805,
+          "support": 1003.0
+        },
+        "positive": {
+          "precision": 0.8220379146919431,
+          "recall": 0.7864429834504647,
+          "f1-score": 0.8038465994670374,
+          "support": 4411.0
+        },
+        "accuracy": 0.8362672599960735,
+        "macro avg": {
+          "precision": 0.6391266171757857,
+          "recall": 0.5984584814004611,
+          "f1-score": 0.6036989413075259,
+          "support": 15281.0
+        },
+        "weighted avg": {
+          "precision": 0.8075167849006194,
+          "recall": 0.8362672599960735,
+          "f1-score": 0.8178728532850911,
+          "support": 15281.0
+        }
+      },
+      "id": "P3-W2",
+      "name": "Word unigrams, neutral weight=2",
+      "config": "word unigrams; LR C=1.0; neutral=2",
+      "training_seconds": 6.64,
+      "meets_recall_constraint": true,
+      "selection_eligible": true
+    },
+    {
+      "macro_f1": 0.6179774447376413,
+      "recall_negative": 0.9148677409546975,
+      "precision_negative": 0.8658162286591214,
+      "recall_neutral": 0.14755732801595214,
+      "f1_neutral": 0.1671372106154715,
+      "recall_positive": 0.7678530945363863,
+      "confusion_matrix": [
+        [
+          9027,
+          363,
+          477
+        ],
+        [
+          632,
+          148,
+          223
+        ],
+        [
+          767,
+          257,
+          3387
+        ]
+      ],
+      "classification_report": {
+        "negative": {
+          "precision": 0.8658162286591214,
+          "recall": 0.9148677409546975,
+          "f1-score": 0.889666387424235,
+          "support": 9867.0
+        },
+        "neutral": {
+          "precision": 0.19270833333333334,
+          "recall": 0.14755732801595214,
+          "f1-score": 0.1671372106154715,
+          "support": 1003.0
+        },
+        "positive": {
+          "precision": 0.8287252263273795,
+          "recall": 0.7678530945363863,
+          "f1-score": 0.7971287361732172,
+          "support": 4411.0
+        },
+        "accuracy": 0.8220666186767882,
+        "macro avg": {
+          "precision": 0.6290832627732782,
+          "recall": 0.6100927211690119,
+          "f1-score": 0.6179774447376413,
+          "support": 15281.0
+        },
+        "weighted avg": {
+          "precision": 0.8109287454906718,
+          "recall": 0.8220666186767882,
+          "f1-score": 0.8155298555213863,
+          "support": 15281.0
+        }
+      },
+      "id": "P3-W3",
+      "name": "Word unigrams, neutral weight=3",
+      "config": "word unigrams; LR C=1.0; neutral=3",
+      "training_seconds": 5.56,
+      "meets_recall_constraint": true,
+      "selection_eligible": true
+    },
+    {
+      "macro_f1": 0.6239824804698596,
+      "recall_negative": 0.893381980338502,
+      "precision_negative": 0.8725131149163615,
+      "recall_neutral": 0.2143569292123629,
+      "f1_neutral": 0.19465821638750566,
+      "recall_positive": 0.7549308546814781,
+      "confusion_matrix": [
+        [
+          8815,
+          614,
+          438
+        ],
+        [
+          584,
+          215,
+          204
+        ],
+        [
+          704,
+          377,
+          3330
+        ]
+      ],
+      "classification_report": {
+        "negative": {
+          "precision": 0.8725131149163615,
+          "recall": 0.893381980338502,
+          "f1-score": 0.8828242363545318,
+          "support": 9867.0
+        },
+        "neutral": {
+          "precision": 0.17827529021558872,
+          "recall": 0.2143569292123629,
+          "f1-score": 0.19465821638750566,
+          "support": 1003.0
+        },
+        "positive": {
+          "precision": 0.8383685800604229,
+          "recall": 0.7549308546814781,
+          "f1-score": 0.7944649886675414,
+          "support": 4411.0
+        },
+        "accuracy": 0.8088475885086055,
+        "macro avg": {
+          "precision": 0.6297189950641244,
+          "recall": 0.620889921410781,
+          "f1-score": 0.6239824804698596,
+          "support": 15281.0
+        },
+        "weighted avg": {
+          "precision": 0.8170892498928407,
+          "recall": 0.8088475885086055,
+          "f1-score": 0.81214933552512,
+          "support": 15281.0
+        }
+      },
+      "id": "P3-W4",
+      "name": "Word unigrams, neutral weight=4",
+      "config": "word unigrams; LR C=1.0; neutral=4",
+      "training_seconds": 5.91,
+      "meets_recall_constraint": true,
+      "selection_eligible": true
+    },
+    {
+      "macro_f1": 0.6217264557809095,
+      "recall_negative": 0.8680449984797811,
+      "precision_negative": 0.8767529941652165,
+      "recall_neutral": 0.2691924227318046,
+      "f1_neutral": 0.2037735849056604,
+      "recall_positive": 0.7401949671276354,
+      "confusion_matrix": [
+        [
+          8565,
+          890,
+          412
+        ],
+        [
+          545,
+          270,
+          188
+        ],
+        [
+          659,
+          487,
+          3265
+        ]
+      ],
+      "classification_report": {
+        "negative": {
+          "precision": 0.8767529941652165,
+          "recall": 0.8680449984797811,
+          "f1-score": 0.8723772662456712,
+          "support": 9867.0
+        },
+        "neutral": {
+          "precision": 0.16393442622950818,
+          "recall": 0.2691924227318046,
+          "f1-score": 0.2037735849056604,
+          "support": 1003.0
+        },
+        "positive": {
+          "precision": 0.8447606727037517,
+          "recall": 0.7401949671276354,
+          "f1-score": 0.7890285161913968,
+          "support": 4411.0
+        },
+        "accuracy": 0.7918329952228257,
+        "macro avg": {
+          "precision": 0.628482697699492,
+          "recall": 0.6258107961130737,
+          "f1-score": 0.6217264557809095,
+          "support": 15281.0
+        },
+        "weighted avg": {
+          "precision": 0.8207307997011084,
+          "recall": 0.7918329952228257,
+          "f1-score": 0.8044327057539864,
+          "support": 15281.0
+        }
+      },
+      "id": "P3-W5",
+      "name": "Word unigrams, neutral weight=5",
+      "config": "word unigrams; LR C=1.0; neutral=5",
+      "training_seconds": 5.55,
+      "meets_recall_constraint": true,
+      "selection_eligible": true
+    },
+    {
+      "macro_f1": 0.617539323729184,
+      "recall_negative": 0.8438228438228438,
+      "precision_negative": 0.8806854241590861,
+      "recall_neutral": 0.3140578265204387,
+      "f1_neutral": 0.206151832460733,
+      "recall_positive": 0.7279528451598277,
+      "confusion_matrix": [
+        [
+          8326,
+          1155,
+          386
+        ],
+        [
+          511,
+          315,
+          177
+        ],
+        [
+          617,
+          583,
+          3211
+        ]
+      ],
+      "classification_report": {
+        "negative": {
+          "precision": 0.8806854241590861,
+          "recall": 0.8438228438228438,
+          "f1-score": 0.861860152166037,
+          "support": 9867.0
+        },
+        "neutral": {
+          "precision": 0.1534339990258159,
+          "recall": 0.3140578265204387,
+          "f1-score": 0.206151832460733,
+          "support": 1003.0
+        },
+        "positive": {
+          "precision": 0.850821409644939,
+          "recall": 0.7279528451598277,
+          "f1-score": 0.784605986560782,
+          "support": 4411.0
+        },
+        "accuracy": 0.7756036908579281,
+        "macro avg": {
+          "precision": 0.6283136109432803,
+          "recall": 0.6286111718343701,
+          "f1-score": 0.617539323729184,
+          "support": 15281.0
+        },
+        "weighted avg": {
+          "precision": 0.8243302545085023,
+          "recall": 0.7756036908579281,
+          "f1-score": 0.7965212627511297,
+          "support": 15281.0
+        }
+      },
+      "id": "P3-W6",
+      "name": "Word unigrams, neutral weight=6",
+      "config": "word unigrams; LR C=1.0; neutral=6",
+      "training_seconds": 7.4,
+      "meets_recall_constraint": false,
+      "selection_eligible": true
+    },
+    {
+      "macro_f1": 0.5830011184744066,
+      "recall_negative": 0.9534813013073883,
+      "precision_negative": 0.8540305010893247,
+      "recall_neutral": 0.015952143569292122,
+      "f1_neutral": 0.030160226201696512,
+      "recall_positive": 0.7989118113806393,
+      "confusion_matrix": [
+        [
+          9408,
+          18,
+          441
+        ],
+        [
+          745,
+          16,
+          242
+        ],
+        [
+          863,
+          24,
+          3524
+        ]
+      ],
+      "classification_report": {
+        "negative": {
+          "precision": 0.8540305010893247,
+          "recall": 0.9534813013073883,
+          "f1-score": 0.9010199683953455,
+          "support": 9867.0
+        },
+        "neutral": {
+          "precision": 0.27586206896551724,
+          "recall": 0.015952143569292122,
+          "f1-score": 0.030160226201696512,
+          "support": 1003.0
+        },
+        "positive": {
+          "precision": 0.8376515331590206,
+          "recall": 0.7989118113806393,
+          "f1-score": 0.8178231608261778,
+          "support": 4411.0
+        },
+        "accuracy": 0.8473267456318304,
+        "macro avg": {
+          "precision": 0.6558480344046208,
+          "recall": 0.5894484187524399,
+          "f1-score": 0.5830011184744066,
+          "support": 15281.0
+        },
+        "weighted avg": {
+          "precision": 0.8113532833050991,
+          "recall": 0.8473267456318304,
+          "f1-score": 0.8198437731458311,
+          "support": 15281.0
+        }
+      },
+      "id": "P3-CHAR",
+      "name": "Character features only",
+      "config": "char_wb (3,5); LR C=1.0; no class weight",
+      "training_seconds": 18.82,
+      "meets_recall_constraint": true,
+      "selection_eligible": true
+    },
+    {
+      "macro_f1": 0.6234458842374813,
+      "recall_negative": 0.9182122225600486,
+      "precision_negative": 0.8706515471843167,
+      "recall_neutral": 0.14556331006979062,
+      "f1_neutral": 0.16105901820187535,
+      "recall_positive": 0.7834958059396963,
+      "confusion_matrix": [
+        [
+          9060,
+          414,
+          393
+        ],
+        [
+          641,
+          146,
+          216
+        ],
+        [
+          705,
+          250,
+          3456
+        ]
+      ],
+      "classification_report": {
+        "negative": {
+          "precision": 0.8706515471843167,
+          "recall": 0.9182122225600486,
+          "f1-score": 0.893799634982489,
+          "support": 9867.0
+        },
+        "neutral": {
+          "precision": 0.18024691358024691,
+          "recall": 0.14556331006979062,
+          "f1-score": 0.16105901820187535,
+          "support": 1003.0
+        },
+        "positive": {
+          "precision": 0.8501845018450185,
+          "recall": 0.7834958059396963,
+          "f1-score": 0.8154789995280792,
+          "support": 4411.0
+        },
+        "accuracy": 0.8286106930174727,
+        "macro avg": {
+          "precision": 0.6336943208698607,
+          "recall": 0.6157571128565119,
+          "f1-score": 0.6234458842374813,
+          "support": 15281.0
+        },
+        "weighted avg": {
+          "precision": 0.819427413652707,
+          "recall": 0.8286106930174727,
+          "f1-score": 0.8230967253809998,
+          "support": 15281.0
+        }
+      },
+      "id": "P3-WC3",
+      "name": "Word+character union, neutral weight=3",
+      "config": "word (1,2) + char_wb (3,5); LR C=1.0; neutral=3",
+      "training_seconds": 26.15,
+      "meets_recall_constraint": true,
+      "selection_eligible": true
+    },
+    {
+      "macro_f1": 0.6262028236547439,
+      "recall_negative": 0.89956420391203,
+      "precision_negative": 0.8759498667719333,
+      "recall_neutral": 0.19541375872382852,
+      "f1_neutral": 0.18022988505747126,
+      "recall_positive": 0.7708002720471548,
+      "confusion_matrix": [
+        [
+          8876,
+          628,
+          363
+        ],
+        [
+          594,
+          196,
+          213
+        ],
+        [
+          663,
+          348,
+          3400
+        ]
+      ],
+      "classification_report": {
+        "negative": {
+          "precision": 0.8759498667719333,
+          "recall": 0.89956420391203,
+          "f1-score": 0.8876,
+          "support": 9867.0
+        },
+        "neutral": {
+          "precision": 0.16723549488054607,
+          "recall": 0.19541375872382852,
+          "f1-score": 0.18022988505747126,
+          "support": 1003.0
+        },
+        "positive": {
+          "precision": 0.8551307847082495,
+          "recall": 0.7708002720471548,
+          "f1-score": 0.8107785859067604,
+          "support": 4411.0
+        },
+        "accuracy": 0.8161769517701721,
+        "macro avg": {
+          "precision": 0.6327720487869096,
+          "recall": 0.6219260782276711,
+          "f1-score": 0.6262028236547439,
+          "support": 15281.0
+        },
+        "weighted avg": {
+          "precision": 0.8234223171357857,
+          "recall": 0.8161769517701721,
+          "f1-score": 0.818995099610455,
+          "support": 15281.0
+        }
+      },
+      "id": "P3-WC4",
+      "name": "Word+character union, neutral weight=4",
+      "config": "word (1,2) + char_wb (3,5); LR C=1.0; neutral=4",
+      "training_seconds": 27.69,
+      "meets_recall_constraint": true,
+      "selection_eligible": true
+    },
+    {
+      "macro_f1": 0.6247983724799058,
+      "recall_negative": 0.9009830748961184,
+      "precision_negative": 0.869097663505719,
+      "recall_neutral": 0.20638085742771686,
+      "f1_neutral": 0.19667458432304039,
+      "recall_positive": 0.751530265245976,
+      "confusion_matrix": [
+        [
+          8890,
+          535,
+          442
+        ],
+        [
+          603,
+          207,
+          193
+        ],
+        [
+          736,
+          360,
+          3315
+        ]
+      ],
+      "classification_report": {
+        "negative": {
+          "precision": 0.869097663505719,
+          "recall": 0.9009830748961184,
+          "f1-score": 0.8847531847133758,
+          "support": 9867.0
+        },
+        "neutral": {
+          "precision": 0.18784029038112524,
+          "recall": 0.20638085742771686,
+          "f1-score": 0.19667458432304039,
+          "support": 1003.0
+        },
+        "positive": {
+          "precision": 0.839240506329114,
+          "recall": 0.751530265245976,
+          "f1-score": 0.7929673484033011,
+          "support": 4411.0
+        },
+        "accuracy": 0.8122505071657614,
+        "macro avg": {
+          "precision": 0.6320594867386528,
+          "recall": 0.6196313991899371,
+          "f1-score": 0.6247983724799058,
+          "support": 15281.0
+        },
+        "weighted avg": {
+          "precision": 0.8157633878987579,
+          "recall": 0.8122505071657614,
+          "f1-score": 0.813094905794768,
+          "support": 15281.0
+        }
+      },
+      "id": "CANDIDATE",
+      "name": "Word unigrams, neutral weight=4, C=0.5",
+      "config": "word unigrams; LR C=0.5; neutral=4",
+      "training_seconds": 4.52,
+      "meets_recall_constraint": true,
+      "selection_eligible": true
+    },
+    {
+      "macro_f1": 0.6223125674782751,
+      "recall_negative": 0.848079456775109,
+      "precision_negative": 0.8820491198482133,
+      "recall_neutral": 0.3369890329012961,
+      "f1_neutral": 0.21948051948051947,
+      "recall_positive": 0.7211516662888234,
+      "confusion_matrix": [
+        [
+          8368,
+          1122,
+          377
+        ],
+        [
+          506,
+          338,
+          159
+        ],
+        [
+          613,
+          617,
+          3181
+        ]
+      ],
+      "classification_report": {
+        "negative": {
+          "precision": 0.8820491198482133,
+          "recall": 0.848079456775109,
+          "f1-score": 0.8647308050015501,
+          "support": 9867.0
+        },
+        "neutral": {
+          "precision": 0.16273471352912855,
+          "recall": 0.3369890329012961,
+          "f1-score": 0.21948051948051947,
+          "support": 1003.0
+        },
+        "positive": {
+          "precision": 0.8557976863061609,
+          "recall": 0.7211516662888234,
+          "f1-score": 0.7827263779527559,
+          "support": 4411.0
+        },
+        "accuracy": 0.7778941168771677,
+        "macro avg": {
+          "precision": 0.6335271732278343,
+          "recall": 0.6354067186550761,
+          "f1-score": 0.6223125674782751,
+          "support": 15281.0
+        },
+        "weighted avg": {
+          "precision": 0.8272577172638251,
+          "recall": 0.7778941168771677,
+          "f1-score": 0.7987071439787228,
+          "support": 15281.0
+        }
+      },
+      "id": "P3-THR",
+      "name": "Candidate probabilities with neutral x1.5",
+      "config": "Validation-only diagnostic; not a saved deployable Pipeline",
+      "training_seconds": null,
+      "meets_recall_constraint": false,
+      "selection_eligible": false
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "task": "P1: baseline, versions, split",
+  "date": "2026-12-20",
+  "dataset": {
+    "path": "datasets/ammarhezamahmed/malaysian-telecommunication-google-play-reviews/versions/1/Malaysian_Telecommunication_Google Play_reviews.csv",
+    "sha256": "3d743c59ec330b63e1c72b956cb73749464c82c0a80d4a63289a3046cc775201",
+    "rows_raw": 159444,
+    "rows_clean": 101873
+  },
+  "split": {
+    "train": 71311,
+    "validation": 15281,
+    "test": 15281,
+    "seed": 42
+  },
+  "overlaps_text_key": {
+    "train_val": 0,
+    "train_test": 0,
+    "val_test": 0
+  },
+  "baseline_model_sha256": "e95a88cf1a14837c1c7225b8abc10564642d1e58450cb54b51391c12b133b775",
+  "baseline_test": {
+    "macro_f1": 0.5800906129482725,
+    "recall_negative": 0.9481098611533394,
+    "recall_neutral": 0.013958125623130608,
+    "TP_negative": 9355,
+    "FN_negative": 512
+  },
+  "improved_model_sha256": "f0df10ea16ed71f92edd61dc629ee092f475ad25aa0af6e50b3c855690f0d511",
+  "improved_test": {
+    "macro_f1": 0.62851777962501,
+    "recall_negative": 0.898652072565116,
+    "recall_neutral": 0.1984047856430708,
+    "precision_negative": 0.8765322261763543,
+    "TP_negative": 8867,
+    "FN_negative": 1000
+  },
+  "versions": {
+    "python": "3.11.2 (main, Apr  8 2026, 01:58:00) [GCC 12.2.0]",
+    "sklearn": "1.8.0",
+    "pandas": "2.2.3",
+    "numpy": "2.3.5",
+    "joblib": "1.5.3"
+  },
+  "note": "Split reconstructed from baseline.ipynb code; historical per-row manifest absent. Overlap check by text_key confirms no leakage by normalized text. Final model selection uses validation only; test is a repeated, non-independent evaluation.",
+  "selected_experiment": "P3-WC4",
+  "selection_rule": "max validation Macro-F1 among deployable model variants with Recall negative >= 0.85",
+  "improved_validation": {
+    "macro_f1": 0.6262028236547439,
+    "recall_negative": 0.89956420391203,
+    "recall_neutral": 0.19541375872382852
+  },
+  "test_text_keys_sha256": "5504a0863725d39c3af6c835a0af303032ee7b690a7698e2fcbf779afbd984bc"
+}

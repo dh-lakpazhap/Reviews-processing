@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-20",
+  "source": "validation split reconstructed from baseline.ipynb",
+  "model_used_for_sampling": "baseline EXP-02 (hash e95a88cf1a14837c1c7225b8abc10564642d1e58450cb54b51391c12b133b775)",
+  "sample_size": 60,
+  "per_true_class": {
+    "negative": 20,
+    "neutral": 20,
+    "positive": 20
+  },
+  "correct_rows": 30,
+  "incorrect_rows": 30,
+  "sampling": "10 correct and 10 incorrect rows per true class, random_state=42 where available",
+  "category_method": "heuristic exploratory labels derived primarily from true/predicted class; descriptive short/long/mixed labels are not validated expert annotations",
+  "caveat": "The file contains 60 sampled examples, of which 30 are incorrect; it is not a set of 60 errors.",
+  "category_limitation": "Categories are not mutually validated causal groups and must not be used as proof of why a model made an error."
+}

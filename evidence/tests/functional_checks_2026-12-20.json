@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-20",
+  "scope": "Local backend/model checks after model replacement; not a new browser E2E run",
+  "command": "python3 -m unittest discover -s tests -v",
+  "unittest": {
+    "tests": 20,
+    "passed": 20,
+    "log": "evidence/tests/unittest_2026-12-20.log"
+  },
+  "valid_csv": {
+    "rows": 20,
+    "sentiment_counts": {
+      "negative": 10,
+      "positive": 6,
+      "neutral": 4
+    },
+    "negative_filter_rows": 10,
+    "full_export_rows": 20,
+    "negative_export_rows": 10,
+    "full_export_sha256": "514a95e77b5dc870971ab359729262c7585cd3b1f2794d3f723c7620aed225f6",
+    "negative_export_sha256": "a89da9d4e342abee9a70b84b3a0158d5a25d5b0781f0c7faa4a1dfea7c4b7a50"
+  },
+  "model_sha256": "f0df10ea16ed71f92edd61dc629ee092f475ad25aa0af6e50b3c855690f0d511",
+  "browser_e2e_after_model_replacement": "not performed"
+}

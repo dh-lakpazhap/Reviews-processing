@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-20",
+  "scope": "Local ADV-23 model/analytics and CSV export checks; browser E2E is recorded separately",
+  "model": "ADV-23",
+  "model_sha256": "5af9ea54ab4c503c06d0a7d7cd215b9557578723223a1b1ecf19cccc66c0ba01",
+  "demo": {
+    "rows": 36,
+    "input_columns": [
+      "text",
+      "operator",
+      "date"
+    ],
+    "sentiment_counts": {
+      "negative": 15,
+      "positive": 13,
+      "neutral": 8
+    },
+    "base_export_columns": [
+      "row_id",
+      "text",
+      "sentiment"
+    ],
+    "base_export_sha256": "e622b3ccefcd1b1839f2f7d0ff8587d556e5c1a572474fd692b33c55b6b6eedd",
+    "filters": {
+      "search_internet_rows": 2,
+      "negative_rows": 15,
+      "theme_connectivity_rows": 9,
+      "operator_astralink_rows": 9,
+      "date_2026_01_05_rows": 2
+    },
+    "exports": {
+      "all_predictions": {
+        "rows": 36,
+        "columns": [
+          "row_id",
+          "text",
+          "sentiment"
+        ],
+        "sha256": "e622b3ccefcd1b1839f2f7d0ff8587d556e5c1a572474fd692b33c55b6b6eedd"
+      },
+      "negative_reviews": {
+        "rows": 15,
+        "columns": [
+          "row_id",
+          "text",
+          "sentiment"
+        ],
+        "sha256": "bc7908f005a8d94123e7ffab332039e327a319b48c4edf7e1487d23961fa1650"
+      },
+      "filtered_reviews_with_themes": {
+        "rows": 2,
+        "columns": [
+          "row_id",
+          "text",
+          "sentiment",
+          "operator",
+          "date",
+          "themes"
+        ],
+        "sha256": "004c2ce8ccf0de7a0d3fdae14d96f0c2b4143187ca31ca908d7dab5971bb7e90"
+      },
+      "theme_summary": {
+        "rows": 8,
+        "columns": [
+          "theme",
+          "count",
+          "share",
+          "negative_count"
+        ],
+        "sha256": "5da6435f5efc0d086e631e72a90c2d809d779b89af86fe46848a115cda6f0dd3"
+      }
+    },
+    "demo_data_used_for_classifier_evaluation": false
+  },
+  "valid": {
+    "rows": 20,
+    "input_columns": [
+      "text"
+    ],
+    "sentiment_counts": {
+      "negative": 10,
+      "positive": 6,
+      "neutral": 4
+    },
+    "base_export_columns": [
+      "row_id",
+      "text",
+      "sentiment"
+    ],
+    "base_export_sha256": "514a95e77b5dc870971ab359729262c7585cd3b1f2794d3f723c7620aed225f6"
+  },
+  "base_export_contract": [
+    "row_id",
+    "text",
+    "sentiment"
+  ],
+  "notes": [
+    "Demo reviews are synthetic with fictional operators and dates; predictions are produced by the real ADV-23 model.",
+    "Demo data are not used for classifier quality evaluation.",
+    "The test split is reused and is not an independent holdout."
+  ]
+}
