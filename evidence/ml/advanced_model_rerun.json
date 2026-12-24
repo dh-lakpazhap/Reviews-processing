@@ -1,0 +1,79 @@
+{
+  "date": "2026-12-24T14:28:57.136381+00:00",
+  "method": "Reconstructed existing split from baseline code; loaded saved model, no fitting or tuning",
+  "split": {
+    "train": 71311,
+    "validation": 15281,
+    "test": 15281,
+    "seed": 42
+  },
+  "TP_negative": 8808,
+  "FN_negative": 1059,
+  "negative_support": 9867,
+  "recall_negative": 0.8926725448464579,
+  "macro_f1": 0.639845471256225,
+  "labels": [
+    "negative",
+    "neutral",
+    "positive"
+  ],
+  "confusion_matrix": [
+    [
+      8808,
+      674,
+      385
+    ],
+    [
+      575,
+      232,
+      196
+    ],
+    [
+      487,
+      407,
+      3517
+    ]
+  ],
+  "classification_report": {
+    "negative": {
+      "precision": 0.8924012158054712,
+      "recall": 0.8926725448464579,
+      "f1-score": 0.8925368597051223,
+      "support": 9867.0
+    },
+    "neutral": {
+      "precision": 0.1766945925361767,
+      "recall": 0.2313060817547358,
+      "f1-score": 0.2003454231433506,
+      "support": 1003.0
+    },
+    "positive": {
+      "precision": 0.8582235236700829,
+      "recall": 0.7973248696440717,
+      "f1-score": 0.8266541309202021,
+      "support": 4411.0
+    },
+    "accuracy": 0.8217394149597539,
+    "macro avg": {
+      "precision": 0.6424397773372436,
+      "recall": 0.6404344987484217,
+      "f1-score": 0.639845471256225,
+      "support": 15281.0
+    },
+    "weighted avg": {
+      "precision": 0.8355586306900795,
+      "recall": 0.8217394149597539,
+      "f1-score": 0.8280857944906899,
+      "support": 15281.0
+    }
+  },
+  "model_sha256": "5af9ea54ab4c503c06d0a7d7cd215b9557578723223a1b1ecf19cccc66c0ba01",
+  "dataset_sha256": "3d743c59ec330b63e1c72b956cb73749464c82c0a80d4a63289a3046cc775201",
+  "test_text_keys_sha256": "5504a0863725d39c3af6c835a0af303032ee7b690a7698e2fcbf779afbd984bc",
+  "python": "3.11.2 (main, Apr  8 2026, 01:58:00) [GCC 12.2.0]",
+  "sklearn": "1.8.0",
+  "pandas": "2.2.3",
+  "numpy": "2.3.5",
+  "joblib": "1.5.3",
+  "limitation": "Repeated evaluation of an existing test split; not a new independent sample. The historical per-row split manifest is absent; the split was reconstructed from source data and baseline code."
+}

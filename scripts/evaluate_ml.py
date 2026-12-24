@@ -43,6 +43,10 @@ def main() -> int:
     args = parser.parse_args()
 
     root = args.root.resolve()
+    # ADV-23 is a repository module; direct script execution does not
+    # necessarily put the repository root on sys.path.
+    if str(root) not in sys.path:
+        sys.path.insert(0, str(root))
     df, csv_path = load_clean(root)
     train, validation, test = split(df)
 

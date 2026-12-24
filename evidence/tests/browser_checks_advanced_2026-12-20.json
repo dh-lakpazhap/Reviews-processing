@@ -1,0 +1,301 @@
+{
+  "date": "2026-12-20",
+  "url": "http://127.0.0.1:8501",
+  "browser": "Chromium 158 headless (Playwright)",
+  "checks": [
+    {
+      "check": "dashboard title",
+      "status": "passed",
+      "detail": "Reviews Insight"
+    },
+    {
+      "check": "three tabs",
+      "status": "passed",
+      "detail": [
+        "Обзор",
+        "Отзывы и выгрузка",
+        "О модели"
+      ]
+    },
+    {
+      "check": "demo KPI cards",
+      "status": "passed",
+      "detail": "36 total; 15 negative; 8 neutral; 13 positive"
+    },
+    {
+      "check": "overview Plotly charts",
+      "status": "passed",
+      "detail": {
+        "plotly_charts": 4
+      }
+    },
+    {
+      "check": "download Выбранные фильтрами отзывы с темами",
+      "status": "passed",
+      "detail": {
+        "filename": "filtered_reviews_with_themes.csv",
+        "rows": 2,
+        "columns": [
+          "row_id",
+          "text",
+          "sentiment",
+          "operator",
+          "date",
+          "themes"
+        ],
+        "sha256": "004c2ce8ccf0de7a0d3fdae14d96f0c2b4143187ca31ca908d7dab5971bb7e90"
+      }
+    },
+    {
+      "check": "columns Выбранные фильтрами отзывы с темами",
+      "status": "passed",
+      "detail": [
+        "row_id",
+        "text",
+        "sentiment",
+        "operator",
+        "date",
+        "themes"
+      ]
+    },
+    {
+      "check": "search filter content",
+      "status": "passed",
+      "detail": "2 internet matches"
+    },
+    {
+      "check": "sentiment filter",
+      "status": "passed",
+      "detail": "negative only: 15 of 36"
+    },
+    {
+      "check": "theme filter",
+      "status": "passed",
+      "detail": "Связь и интернет: 9 of 36"
+    },
+    {
+      "check": "operator filter",
+      "status": "passed",
+      "detail": "AstraLink: 9 of 36"
+    },
+    {
+      "check": "incomplete date range",
+      "status": "passed",
+      "detail": "single-day selection: 2 of 36; no Streamlit exception"
+    },
+    {
+      "check": "completed date range filter",
+      "status": "passed",
+      "detail": "2026-01-05 through 2026-01-06: 4 of 36"
+    },
+    {
+      "check": "download Все классифицированные отзывы",
+      "status": "passed",
+      "detail": {
+        "filename": "all_predictions.csv",
+        "rows": 36,
+        "columns": [
+          "row_id",
+          "text",
+          "sentiment"
+        ],
+        "sha256": "e622b3ccefcd1b1839f2f7d0ff8587d556e5c1a572474fd692b33c55b6b6eedd"
+      }
+    },
+    {
+      "check": "columns Все классифицированные отзывы",
+      "status": "passed",
+      "detail": [
+        "row_id",
+        "text",
+        "sentiment"
+      ]
+    },
+    {
+      "check": "download Все негативные отзывы",
+      "status": "passed",
+      "detail": {
+        "filename": "negative_reviews.csv",
+        "rows": 15,
+        "columns": [
+          "row_id",
+          "text",
+          "sentiment"
+        ],
+        "sha256": "bc7908f005a8d94123e7ffab332039e327a319b48c4edf7e1487d23961fa1650"
+      }
+    },
+    {
+      "check": "columns Все негативные отзывы",
+      "status": "passed",
+      "detail": [
+        "row_id",
+        "text",
+        "sentiment"
+      ]
+    },
+    {
+      "check": "download Аналитическая сводка по темам",
+      "status": "passed",
+      "detail": {
+        "filename": "theme_summary.csv",
+        "rows": 8,
+        "columns": [
+          "theme",
+          "count",
+          "share",
+          "negative_count"
+        ],
+        "sha256": "5da6435f5efc0d086e631e72a90c2d809d779b89af86fe46848a115cda6f0dd3"
+      }
+    },
+    {
+      "check": "theme summary fields",
+      "status": "passed",
+      "detail": [
+        "theme",
+        "count",
+        "share",
+        "negative_count"
+      ]
+    },
+    {
+      "check": "CSV upload plain valid.csv",
+      "status": "passed",
+      "detail": "20 rows classified"
+    },
+    {
+      "check": "optional metadata charts hidden",
+      "status": "passed",
+      "detail": "operator/date guidance shown; no metadata charts"
+    },
+    {
+      "check": "download Все классифицированные отзывы",
+      "status": "passed",
+      "detail": {
+        "filename": "all_predictions.csv",
+        "rows": 20,
+        "columns": [
+          "row_id",
+          "text",
+          "sentiment"
+        ],
+        "sha256": "514a95e77b5dc870971ab359729262c7585cd3b1f2794d3f723c7620aed225f6"
+      }
+    },
+    {
+      "check": "columns Все классифицированные отзывы",
+      "status": "passed",
+      "detail": [
+        "row_id",
+        "text",
+        "sentiment"
+      ]
+    },
+    {
+      "check": "CSV upload metadata demo",
+      "status": "passed",
+      "detail": "36 rows; operator and date sections rendered"
+    },
+    {
+      "check": "uploaded Plotly charts",
+      "status": "passed",
+      "detail": {
+        "plotly_charts": 4
+      }
+    },
+    {
+      "check": "model documentation tab",
+      "status": "passed",
+      "detail": "ADV-23 configuration and rule-based theme disclosure present"
+    },
+    {
+      "check": "model metrics table rendered",
+      "status": "passed",
+      "detail": {
+        "dataframes": 3,
+        "metrics_source": "evidence/ml/advanced_model_evidence.json"
+      }
+    },
+    {
+      "check": "no browser page errors",
+      "status": "passed",
+      "detail": []
+    },
+    {
+      "check": "no browser console errors",
+      "status": "passed",
+      "detail": []
+    },
+    {
+      "check": "no Streamlit exceptions",
+      "status": "passed",
+      "detail": 0
+    }
+  ],
+  "downloads": [
+    {
+      "label": "Выбранные фильтрами отзывы с темами",
+      "filename": "filtered_reviews_with_themes.csv",
+      "rows": 2,
+      "columns": [
+        "row_id",
+        "text",
+        "sentiment",
+        "operator",
+        "date",
+        "themes"
+      ],
+      "sha256": "004c2ce8ccf0de7a0d3fdae14d96f0c2b4143187ca31ca908d7dab5971bb7e90"
+    },
+    {
+      "label": "Все классифицированные отзывы",
+      "filename": "all_predictions.csv",
+      "rows": 36,
+      "columns": [
+        "row_id",
+        "text",
+        "sentiment"
+      ],
+      "sha256": "e622b3ccefcd1b1839f2f7d0ff8587d556e5c1a572474fd692b33c55b6b6eedd"
+    },
+    {
+      "label": "Все негативные отзывы",
+      "filename": "negative_reviews.csv",
+      "rows": 15,
+      "columns": [
+        "row_id",
+        "text",
+        "sentiment"
+      ],
+      "sha256": "bc7908f005a8d94123e7ffab332039e327a319b48c4edf7e1487d23961fa1650"
+    },
+    {
+      "label": "Аналитическая сводка по темам",
+      "filename": "theme_summary.csv",
+      "rows": 8,
+      "columns": [
+        "theme",
+        "count",
+        "share",
+        "negative_count"
+      ],
+      "sha256": "5da6435f5efc0d086e631e72a90c2d809d779b89af86fe46848a115cda6f0dd3"
+    },
+    {
+      "label": "Все классифицированные отзывы",
+      "filename": "all_predictions.csv",
+      "rows": 20,
+      "columns": [
+        "row_id",
+        "text",
+        "sentiment"
+      ],
+      "sha256": "514a95e77b5dc870971ab359729262c7585cd3b1f2794d3f723c7620aed225f6"
+    }
+  ],
+  "console_errors": [],
+  "page_errors": [],
+  "status": "passed",
+  "completed_at": "2026-12-24T14:29:32.606199+00:00"
+}

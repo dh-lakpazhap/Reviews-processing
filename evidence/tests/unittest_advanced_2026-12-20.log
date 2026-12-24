@@ -1,0 +1,42 @@
+test_adv23_configuration (test_advanced_model.AdvancedModelTests.test_adv23_configuration) ... ok
+test_decision_scores_and_probabilities (test_advanced_model.AdvancedModelTests.test_decision_scores_and_probabilities) ... ok
+test_demo_predictions_use_model_and_preserve_export_contract (test_advanced_model.AdvancedModelTests.test_demo_predictions_use_model_and_preserve_export_contract) ... ok
+test_combined_filters (test_analytics.AnalyticsTests.test_combined_filters) ... ok
+test_date_summary (test_analytics.AnalyticsTests.test_date_summary) ... ok
+test_empty_sentiment_summary_is_zero_safe (test_analytics.AnalyticsTests.test_empty_sentiment_summary_is_zero_safe) ... ok
+test_english_multitopic_review (test_analytics.AnalyticsTests.test_english_multitopic_review) ... ok
+test_enrich_adds_multiple_theme_tags (test_analytics.AnalyticsTests.test_enrich_adds_multiple_theme_tags) ... ok
+test_incomplete_streamlit_date_range_is_safe (test_analytics.AnalyticsTests.test_incomplete_streamlit_date_range_is_safe) ... ok
+test_malay_multitopic_review (test_analytics.AnalyticsTests.test_malay_multitopic_review) ... ok
+test_metadata_does_not_change_base_prediction_columns (test_analytics.AnalyticsTests.test_metadata_does_not_change_base_prediction_columns) ... ok
+test_missing_metadata_produces_empty_optional_summaries (test_analytics.AnalyticsTests.test_missing_metadata_produces_empty_optional_summaries) ... ok
+test_negative_theme_summary_and_priority (test_analytics.AnalyticsTests.test_negative_theme_summary_and_priority) ... ok
+test_no_theme_fallback (test_analytics.AnalyticsTests.test_no_theme_fallback) ... ok
+test_operator_summary (test_analytics.AnalyticsTests.test_operator_summary) ... ok
+test_sentiment_summary_has_all_classes_and_shares (test_analytics.AnalyticsTests.test_sentiment_summary_has_all_classes_and_shares) ... ok
+test_theme_summary_counts_each_review_once_per_theme (test_analytics.AnalyticsTests.test_theme_summary_counts_each_review_once_per_theme) ... ok
+test_1000_rows (test_core.CoreTests.test_1000_rows) ... ok
+test_1001_rows (test_core.CoreTests.test_1001_rows) ... ok
+test_5000_characters (test_core.CoreTests.test_5000_characters) ... ok
+test_5001_characters (test_core.CoreTests.test_5001_characters) ... ok
+test_5mb_boundary (test_core.CoreTests.test_5mb_boundary) ... ok
+test_broken_csv (test_core.CoreTests.test_broken_csv) ... ok
+test_content_alias (test_core.CoreTests.test_content_alias) ... ok
+test_empty_file (test_core.CoreTests.test_empty_file) ... ok
+test_empty_review (test_core.CoreTests.test_empty_review) ... ok
+test_filter_and_export (test_core.CoreTests.test_filter_and_export) ... ok
+test_invalid_encoding (test_core.CoreTests.test_invalid_encoding) ... ok
+test_missing_column (test_core.CoreTests.test_missing_column) ... ok
+test_over_5mb (test_core.CoreTests.test_over_5mb) ... ok
+test_valid_order_and_labels (test_core.CoreTests.test_valid_order_and_labels) ... ok
+test_TC01_20_rows (test_real_model.RealModelTests.test_TC01_20_rows) ... ok
+test_TC02_filter (test_real_model.RealModelTests.test_TC02_filter) ... ok
+test_TC03_missing_text (test_real_model.RealModelTests.test_TC03_missing_text) ... ok
+test_TC04_empty_review (test_real_model.RealModelTests.test_TC04_empty_review) ... ok
+test_TC05_1000_rows (test_real_model.RealModelTests.test_TC05_1000_rows) ... ok
+test_TC06_1001_rows (test_real_model.RealModelTests.test_TC06_1001_rows) ... ok
+
+----------------------------------------------------------------------
+Ran 37 tests in 3.497s
+
+OK
