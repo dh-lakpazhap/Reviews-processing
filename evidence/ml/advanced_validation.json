@@ -1,0 +1,2183 @@
+{
+  "method": "Train-only model fitting (including inner train-only holdout for stacking); final selection on original validation only. Test not predicted or used to select parameters. Ratings used solely to construct labels and in ordinal training targets, never as inference inputs.",
+  "dataset_sha256": "3d743c59ec330b63e1c72b956cb73749464c82c0a80d4a63289a3046cc775201",
+  "model_sha256": "c26292e8bb6f16c0ca0c88153bc6acb44b40f3597f32212790a788e0dd125f1b",
+  "test_text_keys_sha256": "5504a0863725d39c3af6c835a0af303032ee7b690a7698e2fcbf779afbd984bc",
+  "split": {
+    "train": 71311,
+    "validation": 15281,
+    "test": 15281,
+    "seed": 42
+  },
+  "overlaps": {
+    "train_val": 0,
+    "train_test": 0,
+    "val_test": 0
+  },
+  "selection_rule": "max validation Macro-F1 with Recall negative >= 0.85",
+  "winner": {
+    "name": "blend:SVM-C012:SVM-C006:0.75",
+    "family": "blend",
+    "models": [
+      "SVM-C012",
+      "SVM-C006"
+    ],
+    "weights": [
+      0.75,
+      0.25
+    ],
+    "offsets": [
+      0,
+      2.498001805406602e-16,
+      -0.024999999999999904
+    ],
+    "validation_macro_f1": 0.6450764718081448,
+    "validation_recall_negative": 0.8924698489915881,
+    "validation_recall_neutral": 0.25124626121635096
+  },
+  "validation": {
+    "macro_f1": 0.6450764718081448,
+    "recall_negative": 0.8924698489915881,
+    "precision_negative": 0.8943733495835873,
+    "recall_neutral": 0.25124626121635096,
+    "f1_neutral": 0.21529260999572833,
+    "recall_positive": 0.7970981636817048,
+    "confusion_matrix": [
+      [
+        8806,
+        682,
+        379
+      ],
+      [
+        549,
+        252,
+        202
+      ],
+      [
+        491,
+        404,
+        3516
+      ]
+    ],
+    "classification_report": {
+      "negative": {
+        "precision": 0.8943733495835873,
+        "recall": 0.8924698489915881,
+        "f1-score": 0.8934205854004972,
+        "support": 9867.0
+      },
+      "neutral": {
+        "precision": 0.18834080717488788,
+        "recall": 0.25124626121635096,
+        "f1-score": 0.21529260999572833,
+        "support": 1003.0
+      },
+      "positive": {
+        "precision": 0.8581889187210153,
+        "recall": 0.7970981636817048,
+        "f1-score": 0.8265162200282088,
+        "support": 4411.0
+      },
+      "accuracy": 0.8228519075976704,
+      "macro avg": {
+        "precision": 0.6469676918264969,
+        "recall": 0.646938091296548,
+        "f1-score": 0.6450764718081448,
+        "support": 15281.0
+      },
+      "weighted avg": {
+        "precision": 0.8375864793152324,
+        "recall": 0.8228519075976704,
+        "f1-score": 0.8295976997916923,
+        "support": 15281.0
+      }
+    }
+  },
+  "finalists": [
+    {
+      "name": "blend:SVM-C012:SVM-C006:0.75",
+      "family": "blend",
+      "models": [
+        "SVM-C012",
+        "SVM-C006"
+      ],
+      "weights": [
+        0.75,
+        0.25
+      ],
+      "offsets": [
+        0,
+        2.498001805406602e-16,
+        -0.024999999999999904
+      ],
+      "validation_macro_f1": 0.6450764718081448,
+      "validation_recall_negative": 0.8924698489915881,
+      "validation_recall_neutral": 0.25124626121635096
+    },
+    {
+      "name": "blend:SVM-C012:meta-scaled-LR:0.5",
+      "family": "blend",
+      "models": [
+        "SVM-C012",
+        "meta-scaled-LR"
+      ],
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "offsets": [
+        0,
+        2.498001805406602e-16,
+        -0.024999999999999967
+      ],
+      "validation_macro_f1": 0.6449969914840619,
+      "validation_recall_negative": 0.9064558629776021,
+      "validation_recall_neutral": 0.2313060817547358
+    },
+    {
+      "name": "blend:SVM-C012:SVM-C006:0.5",
+      "family": "blend",
+      "models": [
+        "SVM-C012",
+        "SVM-C006"
+      ],
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "offsets": [
+        0,
+        -0.02499999999999991,
+        -0.04999999999999971
+      ],
+      "validation_macro_f1": 0.6449738234282898,
+      "validation_recall_negative": 0.8958143305969393,
+      "validation_recall_neutral": 0.2472582253240279
+    },
+    {
+      "name": "blend:meta-scaled-LR:SVM-C006:0.5",
+      "family": "blend",
+      "models": [
+        "meta-scaled-LR",
+        "SVM-C006"
+      ],
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "offsets": [
+        0,
+        -0.0749999999999999,
+        -0.024999999999999967
+      ],
+      "validation_macro_f1": 0.6448109699789145,
+      "validation_recall_negative": 0.913550217898044,
+      "validation_recall_neutral": 0.20837487537387836
+    },
+    {
+      "name": "blend:SVM-C012:meta-HGB-d3:0.5",
+      "family": "blend",
+      "models": [
+        "SVM-C012",
+        "meta-HGB-d3"
+      ],
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "offsets": [
+        0,
+        -0.049999999999999906,
+        -0.19999999999999984
+      ],
+      "validation_macro_f1": 0.6447591604930938,
+      "validation_recall_negative": 0.9146650450998277,
+      "validation_recall_neutral": 0.22233300099700898
+    },
+    {
+      "name": "blend:meta-LR:SVM-C012:0.5",
+      "family": "blend",
+      "models": [
+        "meta-LR",
+        "SVM-C012"
+      ],
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "offsets": [
+        0,
+        0.025000000000000244,
+        2.7755575615628914e-17
+      ],
+      "validation_macro_f1": 0.6447485579340159,
+      "validation_recall_negative": 0.9038208168642952,
+      "validation_recall_neutral": 0.23429710867397807
+    },
+    {
+      "name": "blend:meta-LR:SVM-C006:0.25",
+      "family": "blend",
+      "models": [
+        "meta-LR",
+        "SVM-C006"
+      ],
+      "weights": [
+        0.25,
+        0.75
+      ],
+      "offsets": [
+        0,
+        -0.024999999999999745,
+        -0.04999999999999996
+      ],
+      "validation_macro_f1": 0.6445163339388177,
+      "validation_recall_negative": 0.9042262085740347,
+      "validation_recall_neutral": 0.2333000997008973
+    },
+    {
+      "name": "blend:meta-HGB-d3:SVM-C006:0.5",
+      "family": "blend",
+      "models": [
+        "meta-HGB-d3",
+        "SVM-C006"
+      ],
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "offsets": [
+        0,
+        -0.09999999999999987,
+        -0.19999999999999996
+      ],
+      "validation_macro_f1": 0.6444288141410522,
+      "validation_recall_negative": 0.918718962197223,
+      "validation_recall_neutral": 0.2073778664007976
+    },
+    {
+      "name": "blend:meta-LR:SVM-C006:0.75",
+      "family": "blend",
+      "models": [
+        "meta-LR",
+        "SVM-C006"
+      ],
+      "weights": [
+        0.75,
+        0.25
+      ],
+      "offsets": [
+        0,
+        -0.024999999999999745,
+        0.025000000000000105
+      ],
+      "validation_macro_f1": 0.6443533330648809,
+      "validation_recall_negative": 0.9113205634944765,
+      "validation_recall_neutral": 0.21734795613160518
+    },
+    {
+      "name": "blend:meta-scaled-LR:SVM-C006:0.25",
+      "family": "blend",
+      "models": [
+        "meta-scaled-LR",
+        "SVM-C006"
+      ],
+      "weights": [
+        0.25,
+        0.75
+      ],
+      "offsets": [
+        0,
+        -0.07499999999999973,
+        -0.07499999999999996
+      ],
+      "validation_macro_f1": 0.6443352428583743,
+      "validation_recall_negative": 0.9122326948413905,
+      "validation_recall_neutral": 0.21535393818544366
+    },
+    {
+      "name": "blend:meta-LR:SVM-C006:0.5",
+      "family": "blend",
+      "models": [
+        "meta-LR",
+        "SVM-C006"
+      ],
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "offsets": [
+        0,
+        2.498001805406602e-16,
+        -0.09999999999999995
+      ],
+      "validation_macro_f1": 0.6442490682435117,
+      "validation_recall_negative": 0.9053410357758184,
+      "validation_recall_neutral": 0.24825523429710866
+    },
+    {
+      "name": "meta-LR",
+      "family": "meta-LR",
+      "validation_macro_f1": 0.644236194407832,
+      "validation_recall_negative": 0.9092936049457788,
+      "validation_recall_neutral": 0.22831505483549352,
+      "candidate_model_path": "stacked_results/meta-LR.joblib"
+    },
+    {
+      "name": "blend:SVM-C012:meta-HGB-d3:0.75",
+      "family": "blend",
+      "models": [
+        "SVM-C012",
+        "meta-HGB-d3"
+      ],
+      "weights": [
+        0.75,
+        0.25
+      ],
+      "offsets": [
+        0,
+        -0.09999999999999987,
+        -0.19999999999999996
+      ],
+      "validation_macro_f1": 0.6442298817654512,
+      "validation_recall_negative": 0.9219620958751393,
+      "validation_recall_neutral": 0.20638085742771686
+    },
+    {
+      "name": "blend:meta-LR:SVM-C012:0.75",
+      "family": "blend",
+      "models": [
+        "meta-LR",
+        "SVM-C012"
+      ],
+      "weights": [
+        0.75,
+        0.25
+      ],
+      "offsets": [
+        0,
+        -0.024999999999999745,
+        9.71445146547012e-17
+      ],
+      "validation_macro_f1": 0.6442044270988521,
+      "validation_recall_negative": 0.9131448261883045,
+      "validation_recall_neutral": 0.21635094715852443
+    },
+    {
+      "name": "blend:meta-HGB-d3:SVM-C006:0.25",
+      "family": "blend",
+      "models": [
+        "meta-HGB-d3",
+        "SVM-C006"
+      ],
+      "weights": [
+        0.25,
+        0.75
+      ],
+      "offsets": [
+        0,
+        0.05000000000000024,
+        0.05000000000000002
+      ],
+      "validation_macro_f1": 0.6442037885956586,
+      "validation_recall_negative": 0.8819296645383602,
+      "validation_recall_neutral": 0.2572283150548355
+    },
+    {
+      "name": "blend:SVM-C012:SVM-C006:0.25",
+      "family": "blend",
+      "models": [
+        "SVM-C012",
+        "SVM-C006"
+      ],
+      "weights": [
+        0.25,
+        0.75
+      ],
+      "offsets": [
+        0,
+        8.326672684688674e-17,
+        0.025000000000000022
+      ],
+      "validation_macro_f1": 0.6440749936291846,
+      "validation_recall_negative": 0.885578189926016,
+      "validation_recall_neutral": 0.24825523429710866
+    },
+    {
+      "name": "SVM-C012",
+      "family": "SVM-C012",
+      "validation_macro_f1": 0.6440040810808444,
+      "validation_recall_negative": 0.8930779365561974,
+      "validation_recall_neutral": 0.23928215353938184,
+      "candidate_model_path": "variant_results/SVM-C012.joblib"
+    },
+    {
+      "name": "blend:meta-LR:SVM-C012:0.25",
+      "family": "blend",
+      "models": [
+        "meta-LR",
+        "SVM-C012"
+      ],
+      "weights": [
+        0.25,
+        0.75
+      ],
+      "offsets": [
+        0,
+        0.050000000000000266,
+        -0.04999999999999993
+      ],
+      "validation_macro_f1": 0.6439381597774989,
+      "validation_recall_negative": 0.8946995033951556,
+      "validation_recall_neutral": 0.25822532402791626
+    },
+    {
+      "name": "blend:SVM-C012:meta-scaled-LR:0.25",
+      "family": "blend",
+      "models": [
+        "SVM-C012",
+        "meta-scaled-LR"
+      ],
+      "weights": [
+        0.25,
+        0.75
+      ],
+      "offsets": [
+        0,
+        0.025000000000000244,
+        0.0750000000000001
+      ],
+      "validation_macro_f1": 0.6439135894615302,
+      "validation_recall_negative": 0.9013884666058579,
+      "validation_recall_neutral": 0.22731804586241275
+    },
+    {
+      "name": "blend:meta-LR:meta-scaled-LR:0.75",
+      "family": "blend",
+      "models": [
+        "meta-LR",
+        "meta-scaled-LR"
+      ],
+      "weights": [
+        0.75,
+        0.25
+      ],
+      "offsets": [
+        0,
+        2.498001805406602e-16,
+        0.025000000000000022
+      ],
+      "validation_macro_f1": 0.6439065831559556,
+      "validation_recall_negative": 0.9083814735988649,
+      "validation_recall_neutral": 0.226321036889332
+    },
+    {
+      "name": "blend:meta-LR:meta-scaled-LR:0.5",
+      "family": "blend",
+      "models": [
+        "meta-LR",
+        "meta-scaled-LR"
+      ],
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "offsets": [
+        0,
+        -0.04999999999999974,
+        -0.049999999999999906
+      ],
+      "validation_macro_f1": 0.6438528108417733,
+      "validation_recall_negative": 0.9137529137529138,
+      "validation_recall_neutral": 0.2193419740777667
+    },
+    {
+      "name": "blend:meta-LR:meta-scaled-LR:0.25",
+      "family": "blend",
+      "models": [
+        "meta-LR",
+        "meta-scaled-LR"
+      ],
+      "weights": [
+        0.25,
+        0.75
+      ],
+      "offsets": [
+        0,
+        -0.04999999999999974,
+        -0.049999999999999906
+      ],
+      "validation_macro_f1": 0.6437877542896974,
+      "validation_recall_negative": 0.9131448261883045,
+      "validation_recall_neutral": 0.22033898305084745
+    },
+    {
+      "name": "blend:meta-scaled-LR:SVM-C006:0.75",
+      "family": "blend",
+      "models": [
+        "meta-scaled-LR",
+        "SVM-C006"
+      ],
+      "weights": [
+        0.75,
+        0.25
+      ],
+      "offsets": [
+        0,
+        -0.02499999999999991,
+        0.025000000000000022
+      ],
+      "validation_macro_f1": 0.6437092371730295,
+      "validation_recall_negative": 0.9072666463970812,
+      "validation_recall_neutral": 0.2193419740777667
+    },
+    {
+      "name": "blend:SVM-C012:meta-scaled-LR:0.75",
+      "family": "blend",
+      "models": [
+        "SVM-C012",
+        "meta-scaled-LR"
+      ],
+      "weights": [
+        0.75,
+        0.25
+      ],
+      "offsets": [
+        0,
+        0.025000000000000244,
+        -0.07499999999999996
+      ],
+      "validation_macro_f1": 0.6436111411638831,
+      "validation_recall_negative": 0.898652072565116,
+      "validation_recall_neutral": 0.2502492522432702
+    },
+    {
+      "name": "blend:SVM-C012:meta-HGB-d3:0.25",
+      "family": "blend",
+      "models": [
+        "SVM-C012",
+        "meta-HGB-d3"
+      ],
+      "weights": [
+        0.25,
+        0.75
+      ],
+      "offsets": [
+        0,
+        0.07500000000000023,
+        0.025000000000000022
+      ],
+      "validation_macro_f1": 0.6434672741492856,
+      "validation_recall_negative": 0.8903415425154556,
+      "validation_recall_neutral": 0.24027916251246262
+    },
+    {
+      "name": "meta-scaled-LR",
+      "family": "meta-scaled-LR",
+      "validation_macro_f1": 0.6434092864330894,
+      "validation_recall_negative": 0.9064558629776021,
+      "validation_recall_neutral": 0.22931206380857427,
+      "candidate_model_path": "stacked_results/meta-scaled-LR.joblib"
+    },
+    {
+      "name": "blend:meta-LR:meta-HGB-d3:0.25",
+      "family": "blend",
+      "models": [
+        "meta-LR",
+        "meta-HGB-d3"
+      ],
+      "weights": [
+        0.25,
+        0.75
+      ],
+      "offsets": [
+        0,
+        -0.024999999999999745,
+        -0.09999999999999976
+      ],
+      "validation_macro_f1": 0.6433471768567389,
+      "validation_recall_negative": 0.9108138238573021,
+      "validation_recall_neutral": 0.21335992023928216
+    },
+    {
+      "name": "meta-HGB-d3",
+      "family": "meta-HGB-d3",
+      "validation_macro_f1": 0.6433043197971422,
+      "validation_recall_negative": 0.9005776831863789,
+      "validation_recall_neutral": 0.21635094715852443,
+      "candidate_model_path": "stacked_results/meta-HGB-d3.joblib"
+    },
+    {
+      "name": "blend:meta-LR:meta-HGB-d3:0.75",
+      "family": "blend",
+      "models": [
+        "meta-LR",
+        "meta-HGB-d3"
+      ],
+      "weights": [
+        0.75,
+        0.25
+      ],
+      "offsets": [
+        0,
+        0.025000000000000244,
+        -0.04999999999999996
+      ],
+      "validation_macro_f1": 0.6432972099351312,
+      "validation_recall_negative": 0.9066585588324719,
+      "validation_recall_neutral": 0.2313060817547358
+    },
+    {
+      "name": "blend:meta-scaled-LR:meta-HGB-d3:0.25",
+      "family": "blend",
+      "models": [
+        "meta-scaled-LR",
+        "meta-HGB-d3"
+      ],
+      "weights": [
+        0.25,
+        0.75
+      ],
+      "offsets": [
+        0,
+        0.05000000000000024,
+        -0.12499999999999994
+      ],
+      "validation_macro_f1": 0.6432880038262508,
+      "validation_recall_negative": 0.9005776831863789,
+      "validation_recall_neutral": 0.24127617148554337
+    },
+    {
+      "name": "blend:meta-scaled-LR:meta-HGB-d3:0.75",
+      "family": "blend",
+      "models": [
+        "meta-scaled-LR",
+        "meta-HGB-d3"
+      ],
+      "weights": [
+        0.75,
+        0.25
+      ],
+      "offsets": [
+        0,
+        0.050000000000000266,
+        -0.04999999999999993
+      ],
+      "validation_macro_f1": 0.6432422028891521,
+      "validation_recall_negative": 0.9019965541704672,
+      "validation_recall_neutral": 0.24027916251246262
+    },
+    {
+      "name": "blend:meta-HGB-d3:SVM-C006:0.75",
+      "family": "blend",
+      "models": [
+        "meta-HGB-d3",
+        "SVM-C006"
+      ],
+      "weights": [
+        0.75,
+        0.25
+      ],
+      "offsets": [
+        0,
+        -0.024999999999999745,
+        -0.17499999999999993
+      ],
+      "validation_macro_f1": 0.6430505267709016,
+      "validation_recall_negative": 0.9090909090909091,
+      "validation_recall_neutral": 0.2213359920239282
+    },
+    {
+      "name": "SVM-C006",
+      "family": "SVM-C006",
+      "validation_macro_f1": 0.6429386010217477,
+      "validation_recall_negative": 0.8819296645383602,
+      "validation_recall_neutral": 0.26021934197407776,
+      "candidate_model_path": "variant_results/SVM-C006.joblib"
+    },
+    {
+      "name": "blend:meta-LR:meta-HGB-d3:0.5",
+      "family": "blend",
+      "models": [
+        "meta-LR",
+        "meta-HGB-d3"
+      ],
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "offsets": [
+        0,
+        -0.0999999999999999,
+        -0.3749999999999999
+      ],
+      "validation_macro_f1": 0.6423560246289236,
+      "validation_recall_negative": 0.9233809668592278,
+      "validation_recall_neutral": 0.22233300099700898
+    },
+    {
+      "name": "blend:meta-scaled-LR:meta-HGB-d3:0.5",
+      "family": "blend",
+      "models": [
+        "meta-scaled-LR",
+        "meta-HGB-d3"
+      ],
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "offsets": [
+        0,
+        -0.09999999999999987,
+        -0.19999999999999996
+      ],
+      "validation_macro_f1": 0.642273698049232,
+      "validation_recall_negative": 0.9202391811087464,
+      "validation_recall_neutral": 0.2023928215353938
+    },
+    {
+      "name": "meta-HGB-d5",
+      "family": "meta-HGB-d5",
+      "validation_macro_f1": 0.6420585218087741,
+      "validation_recall_negative": 0.8980439850005068,
+      "validation_recall_neutral": 0.2213359920239282,
+      "candidate_model_path": "stacked_results/meta-HGB-d5.joblib"
+    },
+    {
+      "name": "SVM-W2",
+      "family": "SVM-W2",
+      "validation_macro_f1": 0.6416583472222949,
+      "validation_recall_negative": 0.8914563697172393,
+      "validation_recall_neutral": 0.23030907278165502,
+      "candidate_model_path": "variant_results/SVM-W2.joblib"
+    },
+    {
+      "name": "SVM-C003",
+      "family": "SVM-C003",
+      "validation_macro_f1": 0.6411651528794277,
+      "validation_recall_negative": 0.8705786966656532,
+      "validation_recall_neutral": 0.2622133599202393,
+      "candidate_model_path": "variant_results/SVM-C003.joblib"
+    },
+    {
+      "name": "Ridge3",
+      "family": "Ridge3",
+      "validation_macro_f1": 0.6408857875840255,
+      "validation_recall_negative": 0.9050369919935137,
+      "validation_recall_neutral": 0.23230309072781655,
+      "candidate_model_path": "variant_results/Ridge3.joblib"
+    },
+    {
+      "name": "meta-polynomial",
+      "family": "meta-polynomial",
+      "validation_macro_f1": 0.6392362516445685,
+      "validation_recall_negative": 0.8949021992500253,
+      "validation_recall_neutral": 0.23629112662013957,
+      "candidate_model_path": "stacked_results/meta-polynomial.joblib"
+    },
+    {
+      "name": "advanced",
+      "family": "advanced",
+      "validation_macro_f1": 0.638912684327395,
+      "validation_recall_negative": 0.8959156785243741,
+      "validation_recall_neutral": 0.22233300099700898,
+      "candidate_model_path": "advanced_results/selected_model.joblib"
+    },
+    {
+      "name": "meta-MLP",
+      "family": "meta-MLP",
+      "validation_macro_f1": 0.6380191385733673,
+      "validation_recall_negative": 0.9140569575352184,
+      "validation_recall_neutral": 0.1864406779661017,
+      "candidate_model_path": "stacked_results/meta-MLP.joblib"
+    },
+    {
+      "name": "ComplementNB",
+      "family": "ComplementNB",
+      "validation_macro_f1": 0.6016067820064513,
+      "validation_recall_negative": 0.8969291577987231,
+      "validation_recall_neutral": 0.20937188434695914,
+      "candidate_model_path": "variant_results/ComplementNB.joblib"
+    }
+  ],
+  "advanced_experiments": [
+    {
+      "models": [
+        "SVM-C025"
+      ],
+      "weights": [
+        1.0
+      ],
+      "result": [
+        0.638912684327395,
+        0.8959156785243741,
+        0.22233300099700898,
+        0.8500000000000004,
+        0.1750000000000001
+      ]
+    },
+    {
+      "models": [
+        "SVM-C025",
+        "Ordinal5"
+      ],
+      "weights": [
+        0.75,
+        0.25
+      ],
+      "result": [
+        0.637474837750547,
+        0.8900374987331509,
+        0.25523429710867396,
+        1.0250000000000004,
+        0.0750000000000001
+      ]
+    },
+    {
+      "models": [
+        "SVM-C025",
+        "NB-SVM"
+      ],
+      "weights": [
+        0.75,
+        0.25
+      ],
+      "result": [
+        0.6374354371757247,
+        0.8879091922570184,
+        0.2333000997008973,
+        1.4249999999999998,
+        0.4
+      ]
+    },
+    {
+      "models": [
+        "SVM-C025",
+        "SVM-C1"
+      ],
+      "weights": [
+        0.75,
+        0.25
+      ],
+      "result": [
+        0.6369086391037709,
+        0.8965237660889834,
+        0.24127617148554337,
+        0.8250000000000004,
+        0.0750000000000001
+      ]
+    },
+    {
+      "models": [
+        "NB-SVM",
+        "Ordinal5"
+      ],
+      "weights": [
+        0.25,
+        0.75
+      ],
+      "result": [
+        0.6367787435851101,
+        0.8722002635046113,
+        0.28713858424725824,
+        2.025,
+        0.3250000000000002
+      ]
+    },
+    {
+      "models": [
+        "SVM-C025",
+        "Ordinal5"
+      ],
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "result": [
+        0.636562882054846,
+        0.8789905746427485,
+        0.25324027916251246,
+        1.2000000000000006,
+        0.22500000000000012
+      ]
+    },
+    {
+      "models": [
+        "LR-C4",
+        "SVM-C1",
+        "NB-SVM",
+        "Ordinal5"
+      ],
+      "weights": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "result": [
+        0.6364747289890479,
+        0.8693625215364346,
+        0.29411764705882354,
+        1.9,
+        0.3250000000000002
+      ]
+    },
+    {
+      "models": [
+        "NB-SVM",
+        "Ordinal5"
+      ],
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "result": [
+        0.6364358089027049,
+        0.867335562987737,
+        0.32103688933200397,
+        2.575,
+        0.3750000000000002
+      ]
+    },
+    {
+      "models": [
+        "SVM-C025",
+        "NB-SVM"
+      ],
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "result": [
+        0.6362922944381829,
+        0.886388973345495,
+        0.27218344965104685,
+        2.0250000000000004,
+        0.30000000000000016
+      ]
+    },
+    {
+      "models": [
+        "LR-C4",
+        "SVM-C025"
+      ],
+      "weights": [
+        0.25,
+        0.75
+      ],
+      "result": [
+        0.6362704338346804,
+        0.9033140772271208,
+        0.20937188434695914,
+        0.9250000000000003,
+        0.10000000000000012
+      ]
+    },
+    {
+      "models": [
+        "NB-SVM",
+        "Ordinal5"
+      ],
+      "weights": [
+        0.75,
+        0.25
+      ],
+      "result": [
+        0.6361327259876502,
+        0.8768622681666159,
+        0.2901296111665005,
+        2.8499999999999996,
+        0.5000000000000003
+      ]
+    },
+    {
+      "models": [
+        "LR-W3",
+        "SVM-C025"
+      ],
+      "weights": [
+        0.25,
+        0.75
+      ],
+      "result": [
+        0.6351607949164181,
+        0.8875038005472788,
+        0.23728813559322035,
+        0.8750000000000004,
+        0.1500000000000001
+      ]
+    },
+    {
+      "models": [
+        "SVM-C025",
+        "NB-SVM"
+      ],
+      "weights": [
+        0.25,
+        0.75
+      ],
+      "result": [
+        0.6349910289869408,
+        0.8713894800851323,
+        0.24227318045862412,
+        2.625,
+        1.0750000000000004
+      ]
+    },
+    {
+      "models": [
+        "LR-W3",
+        "NB-SVM"
+      ],
+      "weights": [
+        0.25,
+        0.75
+      ],
+      "result": [
+        0.6348617536831492,
+        0.8768622681666159,
+        0.2831505483549352,
+        2.7,
+        0.5000000000000001
+      ]
+    },
+    {
+      "models": [
+        "LR-W3",
+        "NB-SVM"
+      ],
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "result": [
+        0.6348374015462405,
+        0.8816256207560556,
+        0.27018943170488535,
+        2.1,
+        0.3250000000000002
+      ]
+    },
+    {
+      "models": [
+        "SVM-C025",
+        "Ordinal5"
+      ],
+      "weights": [
+        0.25,
+        0.75
+      ],
+      "result": [
+        0.6343828251566991,
+        0.8766595723117462,
+        0.2662013958125623,
+        1.35,
+        0.15000000000000022
+      ]
+    },
+    {
+      "models": [
+        "LR-C4",
+        "NB-SVM"
+      ],
+      "weights": [
+        0.25,
+        0.75
+      ],
+      "result": [
+        0.6342850881324632,
+        0.8669301712779973,
+        0.24127617148554337,
+        2.8249999999999997,
+        1.2249999999999994
+      ]
+    },
+    {
+      "models": [
+        "LR-C4",
+        "SVM-C025"
+      ],
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "result": [
+        0.6342416391069289,
+        0.8649032127292997,
+        0.2642073778664008,
+        1.2999999999999998,
+        0.3250000000000002
+      ]
+    },
+    {
+      "models": [
+        "LR-C4",
+        "NB-SVM"
+      ],
+      "weights": [
+        0.75,
+        0.25
+      ],
+      "result": [
+        0.6340386248185793,
+        0.8810175331914463,
+        0.2622133599202393,
+        1.9500000000000002,
+        0.2250000000000002
+      ]
+    },
+    {
+      "models": [
+        "LR-C4",
+        "SVM-C025"
+      ],
+      "weights": [
+        0.75,
+        0.25
+      ],
+      "result": [
+        0.6338000663189836,
+        0.8626735583257322,
+        0.2761714855433699,
+        1.4749999999999996,
+        0.30000000000000016
+      ]
+    },
+    {
+      "models": [
+        "SVM-C1",
+        "NB-SVM"
+      ],
+      "weights": [
+        0.25,
+        0.75
+      ],
+      "result": [
+        0.63378669078189,
+        0.875950136819702,
+        0.23230309072781655,
+        2.525,
+        1.0000000000000004
+      ]
+    },
+    {
+      "models": [
+        "LR-C12",
+        "NB-SVM",
+        "Ordinal5"
+      ],
+      "weights": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "result": [
+        0.6337614222145193,
+        0.8760514847471369,
+        0.2691924227318046,
+        2.175,
+        0.3500000000000002
+      ]
+    },
+    {
+      "models": [
+        "LR-C12",
+        "SVM-C025"
+      ],
+      "weights": [
+        0.25,
+        0.75
+      ],
+      "result": [
+        0.633743454965593,
+        0.8884159318941928,
+        0.2213359920239282,
+        1.0250000000000004,
+        0.2000000000000001
+      ]
+    },
+    {
+      "models": [
+        "NB-SVM"
+      ],
+      "weights": [
+        1.0
+      ],
+      "result": [
+        0.6336043101856735,
+        0.8764568764568764,
+        0.2313060817547358,
+        3.100000000000001,
+        1.2500000000000002
+      ]
+    },
+    {
+      "models": [
+        "LR-C4",
+        "NB-SVM"
+      ],
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "result": [
+        0.6335792059380624,
+        0.8825377521029695,
+        0.2073778664007976,
+        2.175,
+        0.8750000000000004
+      ]
+    },
+    {
+      "models": [
+        "LR-W3",
+        "SVM-C025"
+      ],
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "result": [
+        0.6335552131290566,
+        0.8745312658356137,
+        0.2711864406779661,
+        0.9500000000000002,
+        0.10000000000000009
+      ]
+    },
+    {
+      "models": [
+        "LR-C4",
+        "Ordinal5"
+      ],
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "result": [
+        0.633459860213304,
+        0.8615587311239485,
+        0.27916251246261214,
+        1.6249999999999996,
+        0.3250000000000002
+      ]
+    },
+    {
+      "models": [
+        "LR-C12",
+        "NB-SVM"
+      ],
+      "weights": [
+        0.25,
+        0.75
+      ],
+      "result": [
+        0.6331635643406505,
+        0.8782811391507044,
+        0.27916251246261214,
+        2.875,
+        0.4500000000000003
+      ]
+    },
+    {
+      "models": [
+        "LR-C4",
+        "Ordinal5"
+      ],
+      "weights": [
+        0.75,
+        0.25
+      ],
+      "result": [
+        0.6327343543680145,
+        0.8831458396675788,
+        0.2382851445663011,
+        1.4249999999999998,
+        0.1750000000000001
+      ]
+    },
+    {
+      "models": [
+        "SVM-C1",
+        "NB-SVM"
+      ],
+      "weights": [
+        0.75,
+        0.25
+      ],
+      "result": [
+        0.6327054168899745,
+        0.9131448261883045,
+        0.18544366899302095,
+        1.0750000000000006,
+        0.1750000000000002
+      ]
+    },
+    {
+      "models": [
+        "LR-C4",
+        "Ordinal5"
+      ],
+      "weights": [
+        0.25,
+        0.75
+      ],
+      "result": [
+        0.6325081152838302,
+        0.8560859430424648,
+        0.2971086739780658,
+        1.6749999999999998,
+        0.2750000000000002
+      ]
+    },
+    {
+      "models": [
+        "LR-W3",
+        "NB-SVM"
+      ],
+      "weights": [
+        0.75,
+        0.25
+      ],
+      "result": [
+        0.6324307678570985,
+        0.8921658052092835,
+        0.2193419740777667,
+        1.275,
+        0.2750000000000002
+      ]
+    },
+    {
+      "models": [
+        "SVM-C1",
+        "NB-SVM"
+      ],
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "result": [
+        0.6324024631630177,
+        0.8815242728286207,
+        0.23728813559322035,
+        1.9500000000000002,
+        0.5500000000000002
+      ]
+    },
+    {
+      "models": [
+        "LR-C4",
+        "LR-W3"
+      ],
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "result": [
+        0.6323996871443883,
+        0.8802067497719671,
+        0.23629112662013957,
+        1.1250000000000007,
+        0.2500000000000002
+      ]
+    },
+    {
+      "models": [
+        "LR-C4"
+      ],
+      "weights": [
+        1.0
+      ],
+      "result": [
+        0.6322950254726137,
+        0.8834498834498834,
+        0.2432701894317049,
+        1.4500000000000002,
+        0.12500000000000022
+      ]
+    },
+    {
+      "models": [
+        "LR-W3",
+        "Ordinal5"
+      ],
+      "weights": [
+        0.75,
+        0.25
+      ],
+      "result": [
+        0.6321857416284463,
+        0.8875038005472788,
+        0.23928215353938184,
+        0.9000000000000002,
+        0.0500000000000001
+      ]
+    },
+    {
+      "models": [
+        "Ordinal5"
+      ],
+      "weights": [
+        1.0
+      ],
+      "result": [
+        0.6321358762739256,
+        0.887402452619844,
+        0.25523429710867396,
+        1.4,
+        -0.024999999999999967
+      ]
+    },
+    {
+      "models": [
+        "LR-W3",
+        "Ordinal5"
+      ],
+      "weights": [
+        0.25,
+        0.75
+      ],
+      "result": [
+        0.6319271919133759,
+        0.8724029593594811,
+        0.25523429710867396,
+        1.3499999999999996,
+        0.2500000000000002
+      ]
+    },
+    {
+      "models": [
+        "LR-C4",
+        "LR-W3"
+      ],
+      "weights": [
+        0.75,
+        0.25
+      ],
+      "result": [
+        0.6318998038406339,
+        0.8827404479578392,
+        0.24127617148554337,
+        1.3000000000000003,
+        0.12500000000000022
+      ]
+    },
+    {
+      "models": [
+        "LR-C4",
+        "SVM-C1"
+      ],
+      "weights": [
+        0.75,
+        0.25
+      ],
+      "result": [
+        0.6318446793560631,
+        0.9103070842201277,
+        0.1814556331006979,
+        0.9750000000000003,
+        0.07499999999999998
+      ]
+    },
+    {
+      "models": [
+        "LR-C4",
+        "LR-C12",
+        "LR-W3",
+        "SVM-C025",
+        "SVM-C1",
+        "NB-SVM",
+        "Ordinal5"
+      ],
+      "weights": [
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285
+      ],
+      "result": [
+        0.6318119011892398,
+        0.8888213236039323,
+        0.23928215353938184,
+        1.4249999999999998,
+        0.1250000000000001
+      ]
+    },
+    {
+      "models": [
+        "SVM-C1",
+        "Ordinal5"
+      ],
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "result": [
+        0.631728760461043,
+        0.8693625215364346,
+        0.28015952143569295,
+        1.225,
+        0.10000000000000012
+      ]
+    },
+    {
+      "models": [
+        "LR-W3",
+        "SVM-C025"
+      ],
+      "weights": [
+        0.75,
+        0.25
+      ],
+      "result": [
+        0.6315835538565165,
+        0.8824364041755346,
+        0.23030907278165502,
+        0.8000000000000004,
+        0.2000000000000001
+      ]
+    },
+    {
+      "models": [
+        "LR-C4",
+        "LR-W3"
+      ],
+      "weights": [
+        0.25,
+        0.75
+      ],
+      "result": [
+        0.6315372514123628,
+        0.8850714502888416,
+        0.2193419740777667,
+        0.8750000000000002,
+        0.2500000000000002
+      ]
+    },
+    {
+      "models": [
+        "SVM-C1",
+        "Ordinal5"
+      ],
+      "weights": [
+        0.25,
+        0.75
+      ],
+      "result": [
+        0.6315165330395439,
+        0.8502077632512415,
+        0.30109670987038883,
+        1.5249999999999995,
+        0.3250000000000002
+      ]
+    },
+    {
+      "models": [
+        "SVM-C025",
+        "SVM-C1"
+      ],
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "result": [
+        0.6313969576060549,
+        0.8939900679031114,
+        0.20638085742771686,
+        0.7750000000000004,
+        0.1500000000000001
+      ]
+    },
+    {
+      "models": [
+        "LR-W3",
+        "Ordinal5"
+      ],
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "result": [
+        0.6312281884498855,
+        0.8819296645383602,
+        0.2382851445663011,
+        1.1000000000000005,
+        0.1500000000000001
+      ]
+    },
+    {
+      "models": [
+        "LR-C4",
+        "SVM-C1"
+      ],
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "result": [
+        0.6312108369854555,
+        0.9063545150501672,
+        0.1914257228315055,
+        0.9000000000000002,
+        0.0500000000000001
+      ]
+    },
+    {
+      "models": [
+        "LR-C12",
+        "NB-SVM"
+      ],
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "result": [
+        0.6309875835538683,
+        0.9192257018343974,
+        0.16450648055832504,
+        1.65,
+        0.30000000000000016
+      ]
+    },
+    {
+      "models": [
+        "LR-C12",
+        "Ordinal5"
+      ],
+      "weights": [
+        0.25,
+        0.75
+      ],
+      "result": [
+        0.6306485544286933,
+        0.8546670720583764,
+        0.2901296111665005,
+        1.7249999999999996,
+        0.3250000000000002
+      ]
+    },
+    {
+      "models": [
+        "LR-W3"
+      ],
+      "weights": [
+        1.0
+      ],
+      "result": [
+        0.6305103101651484,
+        0.8793959663524881,
+        0.2333000997008973,
+        0.7750000000000004,
+        0.2250000000000002
+      ]
+    },
+    {
+      "models": [
+        "LR-W3",
+        "SVM-C1"
+      ],
+      "weights": [
+        0.75,
+        0.25
+      ],
+      "result": [
+        0.6303793168805998,
+        0.878585182933009,
+        0.23529411764705882,
+        0.8000000000000004,
+        0.2000000000000001
+      ]
+    },
+    {
+      "models": [
+        "LR-C4",
+        "LR-C12"
+      ],
+      "weights": [
+        0.75,
+        0.25
+      ],
+      "result": [
+        0.6301916365072001,
+        0.8802067497719671,
+        0.23429710867397807,
+        1.475,
+        0.2000000000000002
+      ]
+    },
+    {
+      "models": [
+        "LR-C12",
+        "LR-W3"
+      ],
+      "weights": [
+        0.25,
+        0.75
+      ],
+      "result": [
+        0.629952494655433,
+        0.8782811391507044,
+        0.23429710867397807,
+        0.9750000000000003,
+        0.2250000000000002
+      ]
+    },
+    {
+      "models": [
+        "LR-C12",
+        "SVM-C025"
+      ],
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "result": [
+        0.6298554756187716,
+        0.8859835816357555,
+        0.21834496510468593,
+        1.1750000000000007,
+        0.1750000000000001
+      ]
+    },
+    {
+      "models": [
+        "SVM-C1",
+        "Ordinal5"
+      ],
+      "weights": [
+        0.75,
+        0.25
+      ],
+      "result": [
+        0.6297113418148313,
+        0.9077733860342556,
+        0.20638085742771686,
+        0.7750000000000004,
+        -0.07499999999999996
+      ]
+    },
+    {
+      "models": [
+        "LR-C4",
+        "LR-C12"
+      ],
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "result": [
+        0.6293065276751365,
+        0.8802067497719671,
+        0.226321036889332,
+        1.475,
+        0.2500000000000002
+      ]
+    },
+    {
+      "models": [
+        "LR-W3",
+        "SVM-C1"
+      ],
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "result": [
+        0.62909473020237,
+        0.8781797912232695,
+        0.24127617148554337,
+        0.8250000000000002,
+        0.12500000000000022
+      ]
+    },
+    {
+      "models": [
+        "LR-C12",
+        "Ordinal5"
+      ],
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "result": [
+        0.6290214858831522,
+        0.8883145839667579,
+        0.22931206380857427,
+        1.4,
+        0.025000000000000105
+      ]
+    },
+    {
+      "models": [
+        "LR-C12",
+        "NB-SVM"
+      ],
+      "weights": [
+        0.75,
+        0.25
+      ],
+      "result": [
+        0.6284378815227548,
+        0.9044289044289044,
+        0.19042871385842472,
+        1.5749999999999997,
+        0.1250000000000001
+      ]
+    },
+    {
+      "models": [
+        "LR-C4",
+        "SVM-C1"
+      ],
+      "weights": [
+        0.25,
+        0.75
+      ],
+      "result": [
+        0.628076865945686,
+        0.8935846761933719,
+        0.21036889332003988,
+        0.8750000000000004,
+        0.07499999999999998
+      ]
+    },
+    {
+      "models": [
+        "LR-C12",
+        "LR-W3"
+      ],
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "result": [
+        0.6277861200316189,
+        0.8713894800851323,
+        0.2432701894317049,
+        1.25,
+        0.2250000000000002
+      ]
+    },
+    {
+      "models": [
+        "SVM-C025",
+        "SVM-C1"
+      ],
+      "weights": [
+        0.25,
+        0.75
+      ],
+      "result": [
+        0.6277818613717333,
+        0.8949021992500253,
+        0.2143569292123629,
+        0.7500000000000003,
+        0.0500000000000001
+      ]
+    },
+    {
+      "models": [
+        "LR-W3",
+        "SVM-C1"
+      ],
+      "weights": [
+        0.25,
+        0.75
+      ],
+      "result": [
+        0.6276406492853933,
+        0.8856795378534509,
+        0.24626121635094717,
+        0.8000000000000004,
+        -0.024999999999999967
+      ]
+    },
+    {
+      "models": [
+        "LR-C4",
+        "LR-C12"
+      ],
+      "weights": [
+        0.25,
+        0.75
+      ],
+      "result": [
+        0.6272127739109602,
+        0.8776730515860951,
+        0.22831505483549352,
+        1.5,
+        0.2250000000000002
+      ]
+    },
+    {
+      "models": [
+        "LR-C12",
+        "SVM-C025"
+      ],
+      "weights": [
+        0.75,
+        0.25
+      ],
+      "result": [
+        0.627161697415066,
+        0.8766595723117462,
+        0.23230309072781655,
+        1.4,
+        0.2000000000000002
+      ]
+    },
+    {
+      "models": [
+        "LR-C12",
+        "Ordinal5"
+      ],
+      "weights": [
+        0.75,
+        0.25
+      ],
+      "result": [
+        0.6264120830235228,
+        0.8633829938177764,
+        0.25124626121635096,
+        1.65,
+        0.3250000000000002
+      ]
+    },
+    {
+      "models": [
+        "LR-C12",
+        "LR-W3"
+      ],
+      "weights": [
+        0.75,
+        0.25
+      ],
+      "result": [
+        0.6258949682405456,
+        0.8712881321576974,
+        0.24227318045862412,
+        1.4249999999999998,
+        0.2000000000000002
+      ]
+    },
+    {
+      "models": [
+        "LR-C12",
+        "SVM-C1"
+      ],
+      "weights": [
+        0.25,
+        0.75
+      ],
+      "result": [
+        0.6244000224363178,
+        0.897030505726158,
+        0.19541375872382852,
+        0.8250000000000004,
+        0.025000000000000105
+      ]
+    },
+    {
+      "models": [
+        "LR-C12",
+        "SVM-C1"
+      ],
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "result": [
+        0.6242375242887851,
+        0.865511300293909,
+        0.2382851445663011,
+        1.25,
+        0.2750000000000002
+      ]
+    },
+    {
+      "models": [
+        "LR-C12",
+        "SVM-C1"
+      ],
+      "weights": [
+        0.75,
+        0.25
+      ],
+      "result": [
+        0.6241992900352448,
+        0.8766595723117462,
+        0.21734795613160518,
+        1.3250000000000002,
+        0.2500000000000002
+      ]
+    },
+    {
+      "models": [
+        "SVM-C1"
+      ],
+      "weights": [
+        1.0
+      ],
+      "result": [
+        0.6241225160517939,
+        0.8860849295631904,
+        0.21535393818544366,
+        0.7500000000000003,
+        0.0750000000000001
+      ]
+    },
+    {
+      "models": [
+        "LR-C12"
+      ],
+      "weights": [
+        1.0
+      ],
+      "result": [
+        0.623196332445335,
+        0.8713894800851323,
+        0.22831505483549352,
+        1.5749999999999997,
+        0.2750000000000002
+      ]
+    }
+  ],
+  "stacked_experiments": {
+    "method": "Base models fitted on 75% of train. Meta head fitted on disjoint 25% of train; TF-IDF vocabulary fit on complete train only. No test prediction.",
+    "candidates": [
+      {
+        "name": "meta-LR",
+        "result": [
+          0.644236194407832,
+          0.9092936049457788,
+          0.22831505483549352,
+          1.4249999999999998,
+          0.1750000000000001
+        ]
+      },
+      {
+        "name": "meta-scaled-LR",
+        "result": [
+          0.6434092864330894,
+          0.9064558629776021,
+          0.22931206380857427,
+          1.4499999999999997,
+          0.22500000000000012
+        ]
+      },
+      {
+        "name": "meta-HGB-d3",
+        "result": [
+          0.6433043197971422,
+          0.9005776831863789,
+          0.21635094715852443,
+          1.525,
+          0.40000000000000013
+        ]
+      },
+      {
+        "name": "meta-HGB-d5",
+        "result": [
+          0.6420585218087741,
+          0.8980439850005068,
+          0.2213359920239282,
+          1.5,
+          0.3250000000000002
+        ]
+      },
+      {
+        "name": "meta-polynomial",
+        "result": [
+          0.6392362516445685,
+          0.8949021992500253,
+          0.23629112662013957,
+          1.5,
+          0.30000000000000016
+        ]
+      },
+      {
+        "name": "meta-MLP",
+        "result": [
+          0.6380191385733673,
+          0.9140569575352184,
+          0.1864406779661017,
+          1.2500000000000004,
+          0.10000000000000009
+        ]
+      }
+    ],
+    "base_train": 53483,
+    "meta_train": 17828
+  },
+  "regularization_experiments": [
+    {
+      "name": "SVM-C003",
+      "result": [
+        0.6411651528794277,
+        0.8705786966656532,
+        0.2622133599202393,
+        1.0500000000000003,
+        0.40000000000000013
+      ]
+    },
+    {
+      "name": "SVM-C006",
+      "result": [
+        0.6429386010217477,
+        0.8819296645383602,
+        0.26021934197407776,
+        1.0000000000000004,
+        0.30000000000000016
+      ]
+    },
+    {
+      "name": "SVM-C012",
+      "result": [
+        0.6440040810808444,
+        0.8930779365561974,
+        0.23928215353938184,
+        0.9250000000000003,
+        0.2500000000000002
+      ]
+    },
+    {
+      "name": "SVM-W2",
+      "result": [
+        0.6416583472222949,
+        0.8914563697172393,
+        0.23030907278165502,
+        0.7500000000000006,
+        0.2500000000000001
+      ]
+    },
+    {
+      "name": "Ridge3",
+      "result": [
+        0.6408857875840255,
+        0.9050369919935137,
+        0.23230309072781655,
+        0.8750000000000002,
+        0.15000000000000022
+      ]
+    },
+    {
+      "name": "ComplementNB",
+      "result": [
+        0.6016067820064513,
+        0.8969291577987231,
+        0.20937188434695914,
+        0.9250000000000003,
+        -0.12499999999999994
+      ]
+    }
+  ],
+  "versions": {
+    "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+    "sklearn": "1.8.0",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "joblib": "1.5.3"
+  }
+}

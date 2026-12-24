@@ -1,0 +1,93 @@
+{
+  "method": "One evaluation of the frozen validation-selected model; repeated historical test is not a new independent holdout.",
+  "selection_evidence": "evidence/ml/advanced_validation.json",
+  "model_sha256": "c26292e8bb6f16c0ca0c88153bc6acb44b40f3597f32212790a788e0dd125f1b",
+  "dataset_sha256": "3d743c59ec330b63e1c72b956cb73749464c82c0a80d4a63289a3046cc775201",
+  "test_text_keys_sha256": "5504a0863725d39c3af6c835a0af303032ee7b690a7698e2fcbf779afbd984bc",
+  "test_size": 15281,
+  "winner": {
+    "name": "blend:SVM-C012:SVM-C006:0.75",
+    "family": "blend",
+    "models": [
+      "SVM-C012",
+      "SVM-C006"
+    ],
+    "weights": [
+      0.75,
+      0.25
+    ],
+    "offsets": [
+      0,
+      2.498001805406602e-16,
+      -0.024999999999999904
+    ],
+    "validation_macro_f1": 0.6450764718081448,
+    "validation_recall_negative": 0.8924698489915881,
+    "validation_recall_neutral": 0.25124626121635096
+  },
+  "test": {
+    "macro_f1": 0.6428445001305766,
+    "recall_negative": 0.893483328265937,
+    "precision_negative": 0.893483328265937,
+    "recall_neutral": 0.23928215353938184,
+    "f1_neutral": 0.2069857697283312,
+    "recall_positive": 0.7986851054182725,
+    "confusion_matrix": [
+      [
+        8816,
+        674,
+        377
+      ],
+      [
+        565,
+        240,
+        198
+      ],
+      [
+        486,
+        402,
+        3523
+      ]
+    ],
+    "classification_report": {
+      "negative": {
+        "precision": 0.893483328265937,
+        "recall": 0.893483328265937,
+        "f1-score": 0.893483328265937,
+        "support": 9867.0
+      },
+      "neutral": {
+        "precision": 0.182370820668693,
+        "recall": 0.23928215353938184,
+        "f1-score": 0.2069857697283312,
+        "support": 1003.0
+      },
+      "positive": {
+        "precision": 0.8596876525134212,
+        "recall": 0.7986851054182725,
+        "f1-score": 0.8280644023974615,
+        "support": 4411.0
+      },
+      "accuracy": 0.8231791113147046,
+      "macro avg": {
+        "precision": 0.6451806004826838,
+        "recall": 0.6438168624078638,
+        "f1-score": 0.6428445001305766,
+        "support": 15281.0
+      },
+      "weighted avg": {
+        "precision": 0.8370525599350435,
+        "recall": 0.8231791113147046,
+        "f1-score": 0.8295398734384346,
+        "support": 15281.0
+      }
+    }
+  },
+  "TP_negative": 8816,
+  "FN_negative": 1051,
+  "acceptance": {
+    "macro_f1_at_least_0.80": false,
+    "recall_negative_at_least_0.85": true
+  },
+  "limitations": "Historical test has already been used for earlier models, and its split is reconstructed. No new independently labeled holdout or proof of quality on English-only real-world reviews."
+}

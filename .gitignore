@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.streamlit/*
+!.streamlit/config.toml
+evidence/ml_test_evidence_rerun.json
+*.log
+!evidence/tests/unittest_2026-12-20.log
+!evidence/tests/advanced_unittest_2026-12-23.log
+!evidence/ml/advanced_training_2026-12-23.log
+.DS_Store
+advanced_results/
+stacked_results/
+variant_results/
+!evidence/tests/dashboard_unittest_2026-12-24.log

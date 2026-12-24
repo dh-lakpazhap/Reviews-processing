@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-23",
+  "model_sha256": "c26292e8bb6f16c0ca0c88153bc6acb44b40f3597f32212790a788e0dd125f1b",
+  "input": "test_data/valid.csv",
+  "row_count": 20,
+  "sentiment_counts": {
+    "negative": 10,
+    "positive": 6,
+    "neutral": 4
+  },
+  "negative_filtered_count": 10,
+  "full_export_count": 20,
+  "negative_export_count": 10,
+  "repeat_model_load_equal_predictions": true,
+  "status": "Passed",
+  "scope": "Local backend, not browser E2E; Streamlit not installed in execution environment."
+}

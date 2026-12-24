@@ -1,25 +1,96 @@
-import pandas as pd, joblib, json,hashlib,sys,sklearn,numpy as np
-from pathlib import Path
-from sklearn.model_selection import train_test_split
-from sklearn.metrics import classification_report,confusion_matrix
+"""Evaluate the saved model on the reconstructed baseline split without training.
+
+The split is reconstructed from baseline.ipynb.  This script loads
+sentiment_model.joblib, predicts on test, and writes an evidence JSON.  It
+never fits or tunes a model.
+
+Usage:
+    python scripts/evaluate_ml.py [--root PATH] [--output PATH]
+"""
+from __future__ import annotations
+
 import argparse
-parser=argparse.ArgumentParser(description='Evaluate saved model on the reconstructed baseline split without training')
-parser.add_argument('--root',type=Path,default=Path(__file__).resolve().parents[1])
-parser.add_argument('--output',type=Path,default=None)
-args=parser.parse_args()
-root=args.root.resolve()
-p=next(root.glob('datasets/**/*.csv'));data=pd.read_csv(p)
-df=data[['content','score']].dropna().copy();df['content']=df.content.str.strip();df=df[df.content.ne('')&df.score.isin([1,2,3,4,5])].copy()
-df['sentiment']=df.score.map({1:'negative',2:'negative',3:'neutral',4:'positive',5:'positive'})
-df['text_key']=df.content.str.casefold().str.replace(r'\s+',' ',regex=True)
-df=df[df.text_key!='#name?'].copy();counts=df.groupby('text_key').sentiment.nunique();df=df[~df.text_key.isin(counts[counts>1].index)].drop_duplicates('text_key').copy()
-train,rem=train_test_split(df,test_size=.30,random_state=42,stratify=df.sentiment)
-val,test=train_test_split(rem,test_size=.50,random_state=42,stratify=rem.sentiment)
-m=joblib.load(root/'sentiment_model.joblib');pred=m.predict(test.content)
-r=classification_report(test.sentiment,pred,output_dict=True,zero_division=0)
-tp=int(((test.sentiment=='negative')&(pred=='negative')).sum());fn=int(((test.sentiment=='negative')&(pred!='negative')).sum())
-out={'date':__import__('datetime').datetime.now(__import__('datetime').timezone.utc).isoformat(),'method':'Reconstructed existing split from baseline code; loaded saved model, no fitting or tuning','split':{'train':len(train),'validation':len(val),'test':len(test),'seed':42},'TP_negative':tp,'FN_negative':fn,'negative_support':tp+fn,'recall_negative':tp/(tp+fn),'macro_f1':r['macro avg']['f1-score'],'labels':['negative','neutral','positive'],'confusion_matrix':confusion_matrix(test.sentiment,pred,labels=['negative','neutral','positive']).tolist(),'classification_report':r,'model_sha256':hashlib.sha256((root/'sentiment_model.joblib').read_bytes()).hexdigest(),'dataset_sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'test_text_keys_sha256':hashlib.sha256('\n'.join(test.text_key).encode()).hexdigest(),'python':sys.version,'sklearn':sklearn.__version__,'pandas':pd.__version__,'numpy':np.__version__,'limitation':'Repeated evaluation of existing test; not a new independent sample. Historical per-row split manifest absent; reconstructed from source and data.'}
-destination=args.output or root/'evidence/ml_test_evidence_rerun.json'
-destination.parent.mkdir(parents=True,exist_ok=True)
-destination.write_text(json.dumps(out,ensure_ascii=False,indent=2),encoding='utf-8')
-print(json.dumps(out,ensure_ascii=False,indent=2))
+import json
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+import joblib
+import numpy as np
+import pandas as pd
+import sklearn
+
+try:  # Support direct script execution and module execution.
+    from .ml_common import (
+        LABELS,
+        SEED,
+        load_clean,
+        metrics,
+        sha256,
+        split,
+        text_keys_sha256,
+    )
+except ImportError:  # pragma: no cover - direct script execution
+    from ml_common import LABELS, SEED, load_clean, metrics, sha256, split, text_keys_sha256
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(
+        description="Evaluate the saved model on the reconstructed baseline split without training"
+    )
+    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
+    parser.add_argument("--output", type=Path, default=None)
+    args = parser.parse_args()
+
+    root = args.root.resolve()
+    sys.path.insert(0, str(root))  # custom estimator module for ADV-23
+    df, csv_path = load_clean(root)
+    train, validation, test = split(df)
+
+    model = joblib.load(root / "sentiment_model.joblib")
+    prediction = model.predict(test["content"])
+    report = metrics(test["sentiment"], prediction)
+    tp = int(((test["sentiment"] == "negative") & (prediction == "negative")).sum())
+    fn = int(((test["sentiment"] == "negative") & (prediction != "negative")).sum())
+
+    output = {
+        "date": datetime.now(timezone.utc).isoformat(),
+        "method": "Reconstructed existing split from baseline code; loaded saved model, no fitting or tuning",
+        "split": {
+            "train": len(train),
+            "validation": len(validation),
+            "test": len(test),
+            "seed": SEED,
+        },
+        "TP_negative": tp,
+        "FN_negative": fn,
+        "negative_support": tp + fn,
+        "recall_negative": tp / (tp + fn),
+        "macro_f1": report["macro_f1"],
+        "labels": LABELS,
+        "confusion_matrix": report["confusion_matrix"],
+        "classification_report": report["classification_report"],
+        "model_sha256": sha256(root / "sentiment_model.joblib"),
+        "dataset_sha256": sha256(csv_path),
+        "test_text_keys_sha256": text_keys_sha256(test["text_key"]),
+        "python": sys.version,
+        "sklearn": sklearn.__version__,
+        "pandas": pd.__version__,
+        "numpy": np.__version__,
+        "joblib": joblib.__version__,
+        "limitation": (
+            "Repeated evaluation of an existing test split; not a new independent sample. "
+            "The historical per-row split manifest is absent; the split was reconstructed "
+            "from source data and baseline code."
+        ),
+    }
+    destination = args.output or (root / "evidence" / "ml_test_evidence_rerun.json")
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(json.dumps(output, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(json.dumps(output, ensure_ascii=False, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+
